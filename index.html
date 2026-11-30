@@ -14,13 +14,11 @@
   box-sizing: border-box;
   font-family: Arial, sans-serif;
 }
-
 body {
   background: #fff9e9;
   color: #24352d;
   line-height: 1.6;
 }
-
 header {
   background: #075c38;
   color: white;
@@ -31,42 +29,35 @@ header {
   flex-wrap: wrap;
   gap: 12px;
 }
-
 .logo {
   font-size: 23px;
   font-weight: bold;
 }
-
 nav {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
 }
-
 nav a {
   color: white;
   text-decoration: none;
   font-size: 14px;
 }
-
 .hero {
   text-align: center;
   padding: 75px 20px;
   background: linear-gradient(135deg, #f5d99a, #b8d9b7);
 }
-
 .hero h1 {
   color: #073b28;
   font-size: 36px;
   margin-bottom: 12px;
 }
-
 .hero p {
   max-width: 600px;
   margin: auto;
   font-size: 17px;
 }
-
 .btn {
   display: inline-block;
   margin-top: 22px;
@@ -74,21 +65,20 @@ nav a {
   background: #d97706;
   color: white;
   text-decoration: none;
+  border: none;
   border-radius: 7px;
   font-weight: bold;
+  cursor: pointer;
 }
-
 section {
   padding: 55px 5%;
 }
-
 .section-title {
   text-align: center;
   color: #075c38;
   font-size: 29px;
   margin-bottom: 30px;
 }
-
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -96,7 +86,6 @@ section {
   max-width: 1100px;
   margin: auto;
 }
-
 .card {
   background: white;
   padding: 25px;
@@ -105,42 +94,82 @@ section {
   text-align: center;
   border-bottom: 4px solid #d97706;
 }
-
 .card h3 {
   color: #075c38;
   margin-bottom: 10px;
 }
-
 .card p {
   color: #58665e;
 }
-
 .price {
   color: #d97706;
   font-size: 20px;
   font-weight: bold;
   margin-top: 12px;
 }
-
 .prayer {
   background: #e8f0e5;
   text-align: center;
 }
-
 .prayer p {
   margin: 10px 0;
 }
-
 .account {
   text-align: center;
+  background: #f5f1e5;
 }
-
+.auth-box {
+  background: white;
+  max-width: 430px;
+  margin: auto;
+  padding: 28px;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.09);
+}
+.auth-box input {
+  width: 100%;
+  padding: 13px;
+  margin: 9px 0;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  font-size: 15px;
+}
+.auth-box button {
+  width: 100%;
+  margin-top: 12px;
+}
+.auth-switch {
+  margin-top: 18px;
+  font-size: 14px;
+}
+.auth-switch button {
+  width: auto;
+  margin: 0;
+  padding: 5px 10px;
+  background: transparent;
+  color: #075c38;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+.google-btn {
+  background: #fff;
+  color: #333;
+  border: 1px solid #ccc;
+}
+#authMessage {
+  margin-top: 15px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#userPanel {
+  display: none;
+}
 footer {
   background: #073b28;
   color: white;
   padding: 40px 5% 20px;
 }
-
 .footer-content {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -148,21 +177,17 @@ footer {
   max-width: 1100px;
   margin: auto;
 }
-
 footer h3 {
   color: #f5c76b;
   margin-bottom: 12px;
 }
-
 footer p {
   margin-bottom: 8px;
 }
-
 footer a {
   color: #ffd88a;
   text-decoration: none;
 }
-
 .copyright {
   text-align: center;
   border-top: 1px solid #527363;
@@ -170,21 +195,17 @@ footer a {
   padding-top: 18px;
   font-size: 13px;
 }
-
 @media (max-width: 600px) {
   header {
     justify-content: center;
     text-align: center;
   }
-
   nav {
     justify-content: center;
   }
-
   .hero h1 {
     font-size: 29px;
   }
-
   .section-title {
     font-size: 25px;
   }
@@ -193,7 +214,6 @@ footer a {
 </head>
 
 <body>
-
 <header>
   <div class="logo">MD Ebrahim Global</div>
   <nav>
@@ -215,63 +235,54 @@ footer a {
 <section id="products">
   <h2 class="section-title">Our Products</h2>
   <div class="cards">
-
     <div class="card">
       <h3>Product One</h3>
       <p>Product details and description will be added here.</p>
       <div class="price">Coming Soon</div>
       <a class="btn" href="#contact">Contact to Order</a>
     </div>
-
     <div class="card">
       <h3>Product Two</h3>
       <p>Product details and description will be added here.</p>
       <div class="price">Coming Soon</div>
       <a class="btn" href="#contact">Contact to Order</a>
     </div>
-
     <div class="card">
       <h3>Product Three</h3>
       <p>Product details and description will be added here.</p>
       <div class="price">Coming Soon</div>
       <a class="btn" href="#contact">Contact to Order</a>
     </div>
-
     <div class="card">
       <h3>Product Four</h3>
       <p>Product details and description will be added here.</p>
       <div class="price">Coming Soon</div>
       <a class="btn" href="#contact">Contact to Order</a>
     </div>
-
   </div>
 </section>
 
 <section id="courses">
   <h2 class="section-title">Premium Courses</h2>
   <div class="cards">
-
     <div class="card">
       <h3>Digital Skills</h3>
       <p>Learn useful digital skills step by step.</p>
       <div class="price">Coming Soon</div>
       <a class="btn" href="#contact">Learn More</a>
     </div>
-
     <div class="card">
       <h3>Online Business</h3>
       <p>Explore online business learning opportunities.</p>
       <div class="price">Coming Soon</div>
       <a class="btn" href="#contact">Learn More</a>
     </div>
-
     <div class="card">
       <h3>Freelancing</h3>
       <p>Build your knowledge of freelancing.</p>
       <div class="price">Coming Soon</div>
       <a class="btn" href="#contact">Learn More</a>
     </div>
-
   </div>
 </section>
 
@@ -288,19 +299,60 @@ footer a {
 
 <section class="account" id="account">
   <h2 class="section-title">Your Account</h2>
-  <p>Customer registration and login facilities will be added here.</p>
+
+  <div class="auth-box" id="authBox">
+    <h3 id="formTitle">Login to Your Account</h3>
+
+    <form id="authForm">
+      <input id="fullName" type="text"
+        placeholder="Your Full Name" autocomplete="name"
+        style="display:none;">
+
+      <input id="email" type="email"
+        placeholder="Email Address" required
+        autocomplete="email">
+
+      <input id="password" type="password"
+        placeholder="Password (minimum 6 characters)"
+        required minlength="6"
+        autocomplete="current-password">
+
+      <button class="btn" type="submit" id="submitBtn">
+        Login
+      </button>
+    </form>
+
+    <button class="btn google-btn" type="button" id="googleBtn">
+      Continue with Google
+    </button>
+
+    <div class="auth-switch">
+      <span id="switchText">Don't have an account?</span>
+      <button type="button" id="switchBtn">Register</button>
+    </div>
+
+    <p id="authMessage" role="status"></p>
+  </div>
+
+  <div class="auth-box" id="userPanel">
+    <h3>Welcome!</h3>
+    <p id="userName"></p>
+    <p id="userEmail"></p>
+    <p id="verifyMessage"></p>
+    <button class="btn" type="button" id="logoutBtn">
+      Logout
+    </button>
+  </div>
 </section>
 
 <footer id="contact">
   <div class="footer-content">
-
     <div>
       <h3>Customer Support</h3>
       <p>Need help? Contact our support team.</p>
       <p>WhatsApp: +880 1907022539</p>
       <a href="https://wa.me/8801907022539" target="_blank">Chat with Support</a>
     </div>
-
     <div>
       <h3>Website Developer</h3>
       <p><strong>🇧🇩 MD Ebrahim 🇲🇾</strong></p>
@@ -309,14 +361,163 @@ footer a {
       <p>Want a modern website for your business? Contact me directly.</p>
       <a href="https://wa.me/601127640732" target="_blank">Contact Developer</a>
     </div>
-
   </div>
-
   <div class="copyright">
     © 2026 MD Ebrahim Global. All Rights Reserved.
   </div>
 </footer>
 
+<script type="module">
+import { initializeApp } from
+  "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  GoogleAuthProvider,
+  signInWithRedirect,
+  getRedirectResult,
+  onAuthStateChanged,
+  signOut,
+  updateProfile,
+  sendEmailVerification
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCL6FJDRdkXtveucz4zEEFIN2idGCt8IZ4",
+  authDomain: "online-business-5d726.firebaseapp.com",
+  projectId: "online-business-5d726",
+  storageBucket: "online-business-5d726.firebasestorage.app",
+  messagingSenderId: "260278899900",
+  appId: "1:260278899900:web:5930716cbe6cd434ec6cb9"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const googleProvider = new GoogleAuthProvider();
+
+const authForm = document.getElementById("authForm");
+const fullName = document.getElementById("fullName");
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const formTitle = document.getElementById("formTitle");
+const submitBtn = document.getElementById("submitBtn");
+const switchBtn = document.getElementById("switchBtn");
+const switchText = document.getElementById("switchText");
+const googleBtn = document.getElementById("googleBtn");
+const authMessage = document.getElementById("authMessage");
+const authBox = document.getElementById("authBox");
+const userPanel = document.getElementById("userPanel");
+const userName = document.getElementById("userName");
+const userEmail = document.getElementById("userEmail");
+const verifyMessage = document.getElementById("verifyMessage");
+const logoutBtn = document.getElementById("logoutBtn");
+
+let isRegister = false;
+
+function showMessage(message, isError = false) {
+  authMessage.textContent = message;
+  authMessage.style.color = isError ? "#b00020" : "#075c38";
+}
+
+switchBtn.addEventListener("click", () => {
+  isRegister = !isRegister;
+  fullName.style.display = isRegister ? "block" : "none";
+  fullName.required = isRegister;
+  password.autocomplete = isRegister ? "new-password" : "current-password";
+
+  formTitle.textContent = isRegister
+    ? "Create Your Account" : "Login to Your Account";
+
+  submitBtn.textContent = isRegister ? "Register" : "Login";
+  switchText.textContent = isRegister
+    ? "Already have an account?" : "Don't have an account?";
+  switchBtn.textContent = isRegister ? "Login" : "Register";
+  showMessage("");
+});
+
+authForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  showMessage("Please wait...");
+
+  try {
+    if (isRegister) {
+      const name = fullName.value.trim();
+      if (!name) {
+        showMessage("Please enter your full name.", true);
+        return;
+      }
+
+      const result = await createUserWithEmailAndPassword(
+        auth, email.value.trim(), password.value
+      );
+
+      await updateProfile(result.user, {
+        displayName: name
+      });
+
+      await sendEmailVerification(result.user);
+      showMessage("Account created! Please check your email for verification.");
+    } else {
+      await signInWithEmailAndPassword(
+        auth, email.value.trim(), password.value
+      );
+      showMessage("Login successful!");
+    }
+  } catch (error) {
+    const messages = {
+      "auth/email-already-in-use": "This email is already registered.",
+      "auth/invalid-email": "Please enter a valid email address.",
+      "auth/weak-password": "Please choose a stronger password.",
+      "auth/invalid-credential": "Email or password is incorrect.",
+      "auth/too-many-requests": "Too many attempts. Please try again later."
+    };
+
+    showMessage(
+      messages[error.code] || "Something went wrong. Please try again.",
+      true
+    );
+  }
+});
+
+googleBtn.addEventListener("click", async () => {
+  showMessage("Opening Google sign-in...");
+  try {
+    await signInWithRedirect(auth, googleProvider);
+  } catch (error) {
+    showMessage("Google sign-in could not start. Please try again.", true);
+  }
+});
+
+getRedirectResult(auth).catch((error) => {
+  showMessage("Google sign-in was not completed. Please try again.", true);
+});
+
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    authBox.style.display = "none";
+    userPanel.style.display = "block";
+    userName.textContent = "Name: " + (user.displayName || "User");
+    userEmail.textContent = "Email: " + user.email;
+    verifyMessage.textContent = user.emailVerified
+      ? "Email verified."
+      : "Please verify your email using the link sent to your inbox.";
+  } else {
+    authBox.style.display = "block";
+    userPanel.style.display = "none";
+  }
+});
+
+logoutBtn.addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+    showMessage("You have logged out.");
+  } catch (error) {
+    verifyMessage.textContent = "Logout failed. Please try again.";
+  }
+});
+</script>
+
 </body>
 </html>
-
