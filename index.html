@@ -7,6 +7,8 @@
 <meta name="description" content="MD Ebrahim Global - Products, premium courses and online business.">
 <title>MD Ebrahim Global</title>
 
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css">
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#fff9e9;color:#24352d;line-height:1.6}
@@ -37,8 +39,13 @@ section{padding:55px 5%}
 .auth-switch{margin-top:18px;font-size:14px}
 .auth-switch button{width:auto;margin:0;padding:5px 10px;background:transparent;color:#075c38;border:none;font-weight:bold;cursor:pointer}
 .google-btn{background:#fff;color:#333;border:1px solid #ccc}
-#authMessage,#setupMessage{margin-top:15px;font-size:14px;overflow-wrap:anywhere}
-#userPanel,#profileSetupBox{display:none}
+#authMessage{margin-top:15px;font-size:14px;overflow-wrap:anywhere}
+#userPanel{display:none}
+.phone-field{width:100%;margin:9px 0;text-align:left}
+.phone-field .iti{width:100%;display:block}
+.phone-field input{width:100%;height:48px;margin:0;padding-top:12px;padding-bottom:12px}
+.phone-help{font-size:12px;color:#66736b;margin-top:7px;line-height:1.5}
+.iti__dropdown-content{z-index:10000}
 footer{background:#073b28;color:white;padding:40px 5% 20px}
 .footer-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:30px;max-width:1100px;margin:auto}
 footer h3{color:#f5c76b;margin-bottom:12px}
@@ -47,15 +54,16 @@ footer a{color:#ffd88a;text-decoration:none}
 .footer-link{display:block;margin-top:9px}
 .copyright{text-align:center;border-top:1px solid #527363;margin-top:30px;padding-top:18px;font-size:13px}
 @media(max-width:600px){
- header{justify-content:center;text-align:center}
- nav{justify-content:center}
- .hero h1{font-size:29px}
- .section-title{font-size:25px}
+header{justify-content:center;text-align:center}
+nav{justify-content:center}
+.hero h1{font-size:29px}
+.section-title{font-size:25px}
 }
 </style>
 </head>
 
 <body>
+
 <header>
   <div class="logo">MD Ebrahim Global</div>
   <nav>
@@ -150,9 +158,14 @@ footer a{color:#ffd88a;text-decoration:none}
         placeholder="Your Full Name" autocomplete="name"
         style="display:none;">
 
-      <input id="whatsappNumber" type="tel"
-        placeholder="WhatsApp Number with country code"
-        style="display:none;">
+      <div class="phone-field" id="phoneField" style="display:none;">
+        <input id="whatsappNumber" type="tel"
+          placeholder="WhatsApp Number">
+        <p class="phone-help">
+          Select your country code and enter your number.
+          Bangladesh: 019XXXXXXXX or 19XXXXXXXX.
+        </p>
+      </div>
 
       <input id="email" type="email"
         placeholder="Email Address" required autocomplete="email">
@@ -175,19 +188,8 @@ footer a{color:#ffd88a;text-decoration:none}
       <span id="switchText">Don't have an account?</span>
       <button type="button" id="switchBtn">Register</button>
     </div>
-    <p id="authMessage" role="status"></p>
-  </div>
 
-  <div class="auth-box" id="profileSetupBox">
-    <h3>Complete Your Profile</h3>
-    <p>Please provide your WhatsApp number to continue.</p>
-    <form id="profileSetupForm">
-      <input id="setupWhatsApp" type="tel"
-        placeholder="WhatsApp Number with country code"
-        required minlength="8" maxlength="20">
-      <button class="btn" type="submit">Save and Continue</button>
-    </form>
-    <p id="setupMessage" role="status"></p>
+    <p id="authMessage" role="status"></p>
   </div>
 
   <div class="auth-box" id="userPanel">
@@ -231,6 +233,8 @@ footer a{color:#ffd88a;text-decoration:none}
   </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/intlTelInput.min.js"></script>
+
 <script type="module">
 import { initializeApp } from
   "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
@@ -252,8 +256,7 @@ import {
   getFirestore,
   doc,
   getDoc,
-  setDoc,
-  updateDoc
+  setDoc
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -272,9 +275,11 @@ const googleProvider = new GoogleAuthProvider();
 
 const authForm = document.getElementById("authForm");
 const fullName = document.getElementById("fullName");
+const phoneField = document.getElementById("phoneField");
 const whatsappNumber = document.getElementById("whatsappNumber");
 const email = document.getElementById("email");
 const password = document.getElementById("password");
+
 const formTitle = document.getElementById("formTitle");
 const submitBtn = document.getElementById("submitBtn");
 const switchBtn = document.getElementById("switchBtn");
@@ -282,49 +287,59 @@ const switchText = document.getElementById("switchText");
 const googleBtn = document.getElementById("googleBtn");
 const authMessage = document.getElementById("authMessage");
 const authBox = document.getElementById("authBox");
-const profileSetupBox = document.getElementById("profileSetupBox");
 const userPanel = document.getElementById("userPanel");
+
 const userName = document.getElementById("userName");
 const userEmail = document.getElementById("userEmail");
 const userWhatsApp = document.getElementById("userWhatsApp");
 const verifyMessage = document.getElementById("verifyMessage");
 const logoutBtn = document.getElementById("logoutBtn");
-const profileSetupForm = document.getElementById("profileSetupForm");
-const setupWhatsApp = document.getElementById("setupWhatsApp");
-const setupMessage = document.getElementById("setupMessage");
 const togglePassword = document.getElementById("togglePassword");
 
 let isRegister = false;
 let authOperationInProgress = false;
 let currentUser = null;
 
+// International phone input with country selector
+const phoneInput = window.intlTelInput(whatsappNumber, {
+  initialCountry: "bd",
+  separateDialCode: true,
+  nationalMode: true,
+  preferredCountries: ["bd", "my", "us", "gb"],
+  loadUtils: () => import(
+    "https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/utils.js"
+  )
+});
+
 function showMessage(message, isError = false) {
   authMessage.textContent = message;
   authMessage.style.color = isError ? "#b00020" : "#075c38";
 }
 
-function showSetupMessage(message, isError = false) {
-  setupMessage.textContent = message;
-  setupMessage.style.color = isError ? "#b00020" : "#075c38";
-}
-
 function hideAllAccountPanels() {
   authBox.style.display = "none";
-  profileSetupBox.style.display = "none";
   userPanel.style.display = "none";
 }
 
-function showUserScreen(user, profile) {
+function showUserScreen(user, profile = {}) {
   hideAllAccountPanels();
   userPanel.style.display = "block";
-  userName.textContent = "Name: " + (profile.name || user.displayName || "User");
-  userEmail.textContent = "Email: " + (profile.email || user.email || "");
-  userWhatsApp.textContent = "WhatsApp: " + (profile.whatsappNumber || "");
+
+  userName.textContent =
+    "Name: " + (profile.name || user.displayName || "User");
+
+  userEmail.textContent =
+    "Email: " + (profile.email || user.email || "");
+
+  userWhatsApp.textContent =
+    "WhatsApp: " + (profile.whatsappNumber || "Not added");
+
   verifyMessage.textContent = user.emailVerified
     ? "Email verified."
     : "Please verify your email using the link sent to your inbox.";
 }
 
+// A missing WhatsApp number never blocks login.
 async function handleAuthenticatedUser(user) {
   if (!user) {
     currentUser = null;
@@ -338,79 +353,100 @@ async function handleAuthenticatedUser(user) {
   try {
     const userRef = doc(db, "users", user.uid);
     const userSnap = await getDoc(userRef);
-
-    if (!userSnap.exists()) {
-      hideAllAccountPanels();
-      profileSetupBox.style.display = "block";
-      showSetupMessage("Please add your WhatsApp number.");
-      return;
-    }
-
-    const profile = userSnap.data();
-
-    if (!profile.whatsappNumber) {
-      hideAllAccountPanels();
-      profileSetupBox.style.display = "block";
-      showSetupMessage("Please add your WhatsApp number.");
-      return;
-    }
-
+    const profile = userSnap.exists() ? userSnap.data() : {};
     showUserScreen(user, profile);
   } catch (error) {
-    hideAllAccountPanels();
-    authBox.style.display = "block";
-    showMessage("Could not load your profile. Please try again.", true);
+    console.error("Profile read error:", error);
+    showUserScreen(user, {});
   }
 }
 
+// Registration / Login switch
 switchBtn.addEventListener("click", () => {
   isRegister = !isRegister;
 
   fullName.style.display = isRegister ? "block" : "none";
-  whatsappNumber.style.display = isRegister ? "block" : "none";
+  phoneField.style.display = isRegister ? "block" : "none";
+
   fullName.required = isRegister;
   whatsappNumber.required = isRegister;
 
   formTitle.textContent = isRegister
-    ? "Create Your Account" : "Login to Your Account";
+    ? "Create Your Account"
+    : "Login to Your Account";
+
   submitBtn.textContent = isRegister ? "Register" : "Login";
+
   switchText.textContent = isRegister
-    ? "Already have an account?" : "Don't have an account?";
+    ? "Already have an account?"
+    : "Don't have an account?";
+
   switchBtn.textContent = isRegister ? "Login" : "Register";
 
   password.autocomplete = isRegister ? "new-password" : "current-password";
   password.type = "password";
   togglePassword.textContent = "Show";
+
   showMessage("");
 });
 
+// Show / Hide password
 togglePassword.addEventListener("click", () => {
   const hidden = password.type === "password";
   password.type = hidden ? "text" : "password";
   togglePassword.textContent = hidden ? "Hide" : "Show";
 });
 
+// Convert selected country and national number to international format
+async function getInternationalPhone() {
+  await phoneInput.promise;
+
+  const country = phoneInput.getSelectedCountryData();
+  let digits = whatsappNumber.value.replace(/\D/g, "");
+
+  // Bangladesh domestic numbers may start with 0.
+  if (country.iso2 === "bd" && digits.startsWith("0")) {
+    digits = digits.substring(1);
+    whatsappNumber.value = digits;
+  }
+
+  const phone = phoneInput.getNumber();
+
+  if (!phone || !/^\+[1-9]\d{7,14}$/.test(phone)) {
+    throw new Error("Please enter a valid WhatsApp number.");
+  }
+
+  return phone;
+}
+
+// Email Registration and Login
 authForm.addEventListener("submit", async (event) => {
   event.preventDefault();
+
   showMessage("Please wait...");
   authOperationInProgress = true;
 
   try {
+    const userEmail = email.value.trim();
+
     if (isRegister) {
       const name = fullName.value.trim();
-      const phone = whatsappNumber.value.trim();
-      const userEmail = email.value.trim();
 
-      if (!name) throw new Error("Please enter your full name.");
-      if (phone.length < 8 || phone.length > 20) {
-        throw new Error("Please enter a valid WhatsApp number with country code.");
+      if (!name) {
+        throw new Error("Please enter your full name.");
       }
 
+      const phone = await getInternationalPhone();
+
       const result = await createUserWithEmailAndPassword(
-        auth, userEmail, password.value
+        auth,
+        userEmail,
+        password.value
       );
 
-      await updateProfile(result.user, { displayName: name });
+      await updateProfile(result.user, {
+        displayName: name
+      });
 
       await setDoc(doc(db, "users", result.user.uid), {
         name: name,
@@ -425,7 +461,7 @@ authForm.addEventListener("submit", async (event) => {
         await sendEmailVerification(result.user);
       } catch (verificationError) {
         verificationMessage =
-          "Account created, but verification email could not be sent. You can request it later.";
+          "Account created, but verification email could not be sent.";
       }
 
       authOperationInProgress = false;
@@ -440,11 +476,18 @@ authForm.addEventListener("submit", async (event) => {
       return;
     }
 
-    await signInWithEmailAndPassword(
-      auth, email.value.trim(), password.value
+    const result = await signInWithEmailAndPassword(
+      auth,
+      userEmail,
+      password.value
     );
+
+    authOperationInProgress = false;
+    await handleAuthenticatedUser(result.user);
     showMessage("Login successful!");
+
   } catch (error) {
+    console.error(error);
     authOperationInProgress = false;
 
     const messages = {
@@ -457,7 +500,8 @@ authForm.addEventListener("submit", async (event) => {
     };
 
     showMessage(
-      messages[error.code] || error.message || "Something went wrong. Please try again.",
+      messages[error.code] || error.message ||
+      "Something went wrong. Please try again.",
       true
     );
 
@@ -467,76 +511,46 @@ authForm.addEventListener("submit", async (event) => {
   }
 });
 
+// Google Login: no WhatsApp number required.
 googleBtn.addEventListener("click", async () => {
   showMessage("Opening Google sign-in...");
+
   try {
     await signInWithRedirect(auth, googleProvider);
   } catch (error) {
+    console.error(error);
     showMessage("Google sign-in could not start. Please try again.", true);
   }
 });
 
 getRedirectResult(auth).catch((error) => {
+  console.error(error);
   showMessage("Google sign-in was not completed. Please try again.", true);
 });
 
-profileSetupForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-
-  if (!currentUser) {
-    showSetupMessage("Please sign in again.", true);
-    return;
-  }
-
-  const phone = setupWhatsApp.value.trim();
-
-  if (phone.length < 8 || phone.length > 20) {
-    showSetupMessage("Please enter a valid WhatsApp number with country code.", true);
-    return;
-  }
-
-  showSetupMessage("Saving your profile...");
-
-  try {
-    const userRef = doc(db, "users", currentUser.uid);
-    const userSnap = await getDoc(userRef);
-
-    if (userSnap.exists()) {
-      await updateDoc(userRef, { whatsappNumber: phone });
-    } else {
-      await setDoc(userRef, {
-        name: currentUser.displayName || "User",
-        email: currentUser.email || "",
-        whatsappNumber: phone
-      });
-    }
-
-    const savedProfile = (await getDoc(userRef)).data();
-    showUserScreen(currentUser, savedProfile);
-  } catch (error) {
-    showSetupMessage(
-      error.code === "permission-denied"
-        ? "Permission denied. Please check whether Firestore Rules are published."
-        : "Could not save your profile. Please try again.",
-      true
-    );
-  }
-});
-
-onAuthStateChanged(auth, (user) => {
+// Login status
+onAuthStateChanged(auth, async (user) => {
   if (authOperationInProgress) return;
-  handleAuthenticatedUser(user);
+  await handleAuthenticatedUser(user);
 });
 
+// Logout
 logoutBtn.addEventListener("click", async () => {
   try {
     await signOut(auth);
     showMessage("You have logged out.");
   } catch (error) {
+    console.error(error);
     verifyMessage.textContent = "Logout failed. Please try again.";
   }
 });
-</script>
 
+// Initial login form
+fullName.style.display = "none";
+phoneField.style.display = "none";
+fullName.required = false;
+whatsappNumber.required = false;
+
+</script>
 </body>
 </html>
