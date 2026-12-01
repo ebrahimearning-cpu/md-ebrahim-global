@@ -8,207 +8,49 @@
 <title>MD Ebrahim Global</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
-}
-body {
-  background: #fff9e9;
-  color: #24352d;
-  line-height: 1.6;
-}
-header {
-  background: #075c38;
-  color: white;
-  padding: 18px 5%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.logo {
-  font-size: 23px;
-  font-weight: bold;
-}
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-}
-.hero {
-  text-align: center;
-  padding: 75px 20px;
-  background: linear-gradient(135deg, #f5d99a, #b8d9b7);
-}
-.hero h1 {
-  color: #073b28;
-  font-size: 36px;
-  margin-bottom: 12px;
-}
-.hero p {
-  max-width: 600px;
-  margin: auto;
-  font-size: 17px;
-}
-.btn {
-  display: inline-block;
-  margin-top: 22px;
-  padding: 12px 25px;
-  background: #d97706;
-  color: white;
-  text-decoration: none;
-  border: none;
-  border-radius: 7px;
-  font-weight: bold;
-  cursor: pointer;
-}
-section {
-  padding: 55px 5%;
-}
-.section-title {
-  text-align: center;
-  color: #075c38;
-  font-size: 29px;
-  margin-bottom: 30px;
-}
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 22px;
-  max-width: 1100px;
-  margin: auto;
-}
-.card {
-  background: white;
-  padding: 25px;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-  text-align: center;
-  border-bottom: 4px solid #d97706;
-}
-.card h3 {
-  color: #075c38;
-  margin-bottom: 10px;
-}
-.card p {
-  color: #58665e;
-}
-.price {
-  color: #d97706;
-  font-size: 20px;
-  font-weight: bold;
-  margin-top: 12px;
-}
-.prayer {
-  background: #e8f0e5;
-  text-align: center;
-}
-.prayer p {
-  margin: 10px 0;
-}
-.account {
-  text-align: center;
-  background: #f5f1e5;
-}
-.auth-box {
-  background: white;
-  max-width: 430px;
-  margin: auto;
-  padding: 28px;
-  border-radius: 14px;
-  box-shadow: 0 4px 18px rgba(0,0,0,0.09);
-}
-.auth-box input {
-  width: 100%;
-  padding: 13px;
-  margin: 9px 0;
-  border: 1px solid #ccc;
-  border-radius: 7px;
-  font-size: 15px;
-}
-.auth-box button {
-  width: 100%;
-  margin-top: 12px;
-}
-.auth-switch {
-  margin-top: 18px;
-  font-size: 14px;
-}
-.auth-switch button {
-  width: auto;
-  margin: 0;
-  padding: 5px 10px;
-  background: transparent;
-  color: #075c38;
-  border: none;
-  font-weight: bold;
-  cursor: pointer;
-}
-.google-btn {
-  background: #fff;
-  color: #333;
-  border: 1px solid #ccc;
-}
-#authMessage {
-  margin-top: 15px;
-  font-size: 14px;
-  overflow-wrap: anywhere;
-}
-#userPanel {
-  display: none;
-}
-footer {
-  background: #073b28;
-  color: white;
-  padding: 40px 5% 20px;
-}
-.footer-content {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 30px;
-  max-width: 1100px;
-  margin: auto;
-}
-footer h3 {
-  color: #f5c76b;
-  margin-bottom: 12px;
-}
-footer p {
-  margin-bottom: 8px;
-}
-footer a {
-  color: #ffd88a;
-  text-decoration: none;
-}
-.copyright {
-  text-align: center;
-  border-top: 1px solid #527363;
-  margin-top: 30px;
-  padding-top: 18px;
-  font-size: 13px;
-}
-@media (max-width: 600px) {
-  header {
-    justify-content: center;
-    text-align: center;
-  }
-  nav {
-    justify-content: center;
-  }
-  .hero h1 {
-    font-size: 29px;
-  }
-  .section-title {
-    font-size: 25px;
-  }
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#fff9e9;color:#24352d;line-height:1.6}
+header{background:#075c38;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:23px;font-weight:bold}
+nav{display:flex;flex-wrap:wrap;gap:16px}
+nav a{color:white;text-decoration:none;font-size:14px}
+.hero{text-align:center;padding:75px 20px;background:linear-gradient(135deg,#f5d99a,#b8d9b7)}
+.hero h1{color:#073b28;font-size:36px;margin-bottom:12px}
+.hero p{max-width:600px;margin:auto;font-size:17px}
+.btn{display:inline-block;margin-top:22px;padding:12px 25px;background:#d97706;color:white;text-decoration:none;border:none;border-radius:7px;font-weight:bold;cursor:pointer}
+section{padding:55px 5%}
+.section-title{text-align:center;color:#075c38;font-size:29px;margin-bottom:30px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;max-width:1100px;margin:auto}
+.card{background:white;padding:25px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,.08);text-align:center;border-bottom:4px solid #d97706}
+.card h3{color:#075c38;margin-bottom:10px}
+.card p{color:#58665e}
+.price{color:#d97706;font-size:20px;font-weight:bold;margin-top:12px}
+.prayer{background:#e8f0e5;text-align:center}
+.prayer p{margin:10px 0}
+.account{text-align:center;background:#f5f1e5}
+.auth-box{background:white;max-width:430px;margin:auto;padding:28px;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.09)}
+.auth-box input{width:100%;padding:13px;margin:9px 0;border:1px solid #ccc;border-radius:7px;font-size:15px}
+.auth-box button{width:100%;margin-top:12px}
+.password-wrap{position:relative}
+.password-wrap input{padding-right:70px}
+.password-wrap button{position:absolute;right:8px;top:15px;width:auto;margin:0;padding:5px 8px;background:transparent;color:#075c38;border:none;cursor:pointer}
+.auth-switch{margin-top:18px;font-size:14px}
+.auth-switch button{width:auto;margin:0;padding:5px 10px;background:transparent;color:#075c38;border:none;font-weight:bold;cursor:pointer}
+.google-btn{background:#fff;color:#333;border:1px solid #ccc}
+#authMessage,#setupMessage{margin-top:15px;font-size:14px;overflow-wrap:anywhere}
+#userPanel,#profileSetupBox{display:none}
+footer{background:#073b28;color:white;padding:40px 5% 20px}
+.footer-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:30px;max-width:1100px;margin:auto}
+footer h3{color:#f5c76b;margin-bottom:12px}
+footer p{margin-bottom:8px}
+footer a{color:#ffd88a;text-decoration:none}
+.footer-link{display:block;margin-top:9px}
+.copyright{text-align:center;border-top:1px solid #527363;margin-top:30px;padding-top:18px;font-size:13px}
+@media(max-width:600px){
+ header{justify-content:center;text-align:center}
+ nav{justify-content:center}
+ .hero h1{font-size:29px}
+ .section-title{font-size:25px}
 }
 </style>
 </head>
@@ -288,12 +130,12 @@ footer a {
 
 <section class="prayer" id="prayer">
   <h2 class="section-title">Prayer Times</h2>
-  <p>Fajr: --:--</p>
-  <p>Sunrise: --:--</p>
-  <p>Dhuhr: --:--</p>
-  <p>Asr: --:--</p>
-  <p>Maghrib: --:--</p>
-  <p>Isha: --:--</p>
+  <p>ফজর: --:--</p>
+  <p>সূর্যোদয়: --:--</p>
+  <p>যোহর: --:--</p>
+  <p>আসর: --:--</p>
+  <p>মাগরিব: --:--</p>
+  <p>ইশা: --:--</p>
   <p>Prayer time information will be connected later.</p>
 </section>
 
@@ -308,18 +150,21 @@ footer a {
         placeholder="Your Full Name" autocomplete="name"
         style="display:none;">
 
+      <input id="whatsappNumber" type="tel"
+        placeholder="WhatsApp Number with country code"
+        style="display:none;">
+
       <input id="email" type="email"
-        placeholder="Email Address" required
-        autocomplete="email">
+        placeholder="Email Address" required autocomplete="email">
 
-      <input id="password" type="password"
-        placeholder="Password (minimum 6 characters)"
-        required minlength="6"
-        autocomplete="current-password">
+      <div class="password-wrap">
+        <input id="password" type="password"
+          placeholder="Password (minimum 6 characters)"
+          required minlength="6" autocomplete="current-password">
+        <button type="button" id="togglePassword">Show</button>
+      </div>
 
-      <button class="btn" type="submit" id="submitBtn">
-        Login
-      </button>
+      <button class="btn" type="submit" id="submitBtn">Login</button>
     </form>
 
     <button class="btn google-btn" type="button" id="googleBtn">
@@ -330,18 +175,28 @@ footer a {
       <span id="switchText">Don't have an account?</span>
       <button type="button" id="switchBtn">Register</button>
     </div>
-
     <p id="authMessage" role="status"></p>
+  </div>
+
+  <div class="auth-box" id="profileSetupBox">
+    <h3>Complete Your Profile</h3>
+    <p>Please provide your WhatsApp number to continue.</p>
+    <form id="profileSetupForm">
+      <input id="setupWhatsApp" type="tel"
+        placeholder="WhatsApp Number with country code"
+        required minlength="8" maxlength="20">
+      <button class="btn" type="submit">Save and Continue</button>
+    </form>
+    <p id="setupMessage" role="status"></p>
   </div>
 
   <div class="auth-box" id="userPanel">
     <h3>Welcome!</h3>
     <p id="userName"></p>
     <p id="userEmail"></p>
+    <p id="userWhatsApp"></p>
     <p id="verifyMessage"></p>
-    <button class="btn" type="button" id="logoutBtn">
-      Logout
-    </button>
+    <button class="btn" type="button" id="logoutBtn">Logout</button>
   </div>
 </section>
 
@@ -351,17 +206,26 @@ footer a {
       <h3>Customer Support</h3>
       <p>Need help? Contact our support team.</p>
       <p>WhatsApp: +880 1907022539</p>
-      <a href="https://wa.me/8801907022539" target="_blank">Chat with Support</a>
+      <a href="https://wa.me/8801907022539"
+        target="_blank" rel="noopener">Chat with Support</a>
     </div>
+
     <div>
       <h3>Website Developer</h3>
       <p><strong>🇧🇩 MD Ebrahim 🇲🇾</strong></p>
       <p>Website Developer</p>
       <p>Bangladeshi citizen currently in Malaysia, interested in web development and online business.</p>
       <p>Want a modern website for your business? Contact me directly.</p>
-      <a href="https://wa.me/601127640732" target="_blank">Contact Developer</a>
+      <p>WhatsApp: +60 11-2764 0732</p>
+      <a class="footer-link"
+        href="https://wa.me/601127640732"
+        target="_blank" rel="noopener">Contact Developer on WhatsApp</a>
+      <a class="footer-link"
+        href="https://t.me/MDEbrahimDeveloper"
+        target="_blank" rel="noopener">Telegram: @MDEbrahimDeveloper</a>
     </div>
   </div>
+
   <div class="copyright">
     © 2026 MD Ebrahim Global. All Rights Reserved.
   </div>
@@ -384,6 +248,14 @@ import {
   sendEmailVerification
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  updateDoc
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
 const firebaseConfig = {
   apiKey: "AIzaSyCL6FJDRdkXtveucz4zEEFIN2idGCt8IZ4",
   authDomain: "online-business-5d726.firebaseapp.com",
@@ -395,10 +267,12 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
 const googleProvider = new GoogleAuthProvider();
 
 const authForm = document.getElementById("authForm");
 const fullName = document.getElementById("fullName");
+const whatsappNumber = document.getElementById("whatsappNumber");
 const email = document.getElementById("email");
 const password = document.getElementById("password");
 const formTitle = document.getElementById("formTitle");
@@ -408,76 +282,188 @@ const switchText = document.getElementById("switchText");
 const googleBtn = document.getElementById("googleBtn");
 const authMessage = document.getElementById("authMessage");
 const authBox = document.getElementById("authBox");
+const profileSetupBox = document.getElementById("profileSetupBox");
 const userPanel = document.getElementById("userPanel");
 const userName = document.getElementById("userName");
 const userEmail = document.getElementById("userEmail");
+const userWhatsApp = document.getElementById("userWhatsApp");
 const verifyMessage = document.getElementById("verifyMessage");
 const logoutBtn = document.getElementById("logoutBtn");
+const profileSetupForm = document.getElementById("profileSetupForm");
+const setupWhatsApp = document.getElementById("setupWhatsApp");
+const setupMessage = document.getElementById("setupMessage");
+const togglePassword = document.getElementById("togglePassword");
 
 let isRegister = false;
+let authOperationInProgress = false;
+let currentUser = null;
 
 function showMessage(message, isError = false) {
   authMessage.textContent = message;
   authMessage.style.color = isError ? "#b00020" : "#075c38";
 }
 
+function showSetupMessage(message, isError = false) {
+  setupMessage.textContent = message;
+  setupMessage.style.color = isError ? "#b00020" : "#075c38";
+}
+
+function hideAllAccountPanels() {
+  authBox.style.display = "none";
+  profileSetupBox.style.display = "none";
+  userPanel.style.display = "none";
+}
+
+function showUserScreen(user, profile) {
+  hideAllAccountPanels();
+  userPanel.style.display = "block";
+  userName.textContent = "Name: " + (profile.name || user.displayName || "User");
+  userEmail.textContent = "Email: " + (profile.email || user.email || "");
+  userWhatsApp.textContent = "WhatsApp: " + (profile.whatsappNumber || "");
+  verifyMessage.textContent = user.emailVerified
+    ? "Email verified."
+    : "Please verify your email using the link sent to your inbox.";
+}
+
+async function handleAuthenticatedUser(user) {
+  if (!user) {
+    currentUser = null;
+    hideAllAccountPanels();
+    authBox.style.display = "block";
+    return;
+  }
+
+  currentUser = user;
+
+  try {
+    const userRef = doc(db, "users", user.uid);
+    const userSnap = await getDoc(userRef);
+
+    if (!userSnap.exists()) {
+      hideAllAccountPanels();
+      profileSetupBox.style.display = "block";
+      showSetupMessage("Please add your WhatsApp number.");
+      return;
+    }
+
+    const profile = userSnap.data();
+
+    if (!profile.whatsappNumber) {
+      hideAllAccountPanels();
+      profileSetupBox.style.display = "block";
+      showSetupMessage("Please add your WhatsApp number.");
+      return;
+    }
+
+    showUserScreen(user, profile);
+  } catch (error) {
+    hideAllAccountPanels();
+    authBox.style.display = "block";
+    showMessage("Could not load your profile. Please try again.", true);
+  }
+}
+
 switchBtn.addEventListener("click", () => {
   isRegister = !isRegister;
+
   fullName.style.display = isRegister ? "block" : "none";
+  whatsappNumber.style.display = isRegister ? "block" : "none";
   fullName.required = isRegister;
-  password.autocomplete = isRegister ? "new-password" : "current-password";
+  whatsappNumber.required = isRegister;
 
   formTitle.textContent = isRegister
     ? "Create Your Account" : "Login to Your Account";
-
   submitBtn.textContent = isRegister ? "Register" : "Login";
   switchText.textContent = isRegister
     ? "Already have an account?" : "Don't have an account?";
   switchBtn.textContent = isRegister ? "Login" : "Register";
+
+  password.autocomplete = isRegister ? "new-password" : "current-password";
+  password.type = "password";
+  togglePassword.textContent = "Show";
   showMessage("");
+});
+
+togglePassword.addEventListener("click", () => {
+  const hidden = password.type === "password";
+  password.type = hidden ? "text" : "password";
+  togglePassword.textContent = hidden ? "Hide" : "Show";
 });
 
 authForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   showMessage("Please wait...");
+  authOperationInProgress = true;
 
   try {
     if (isRegister) {
       const name = fullName.value.trim();
-      if (!name) {
-        showMessage("Please enter your full name.", true);
-        return;
+      const phone = whatsappNumber.value.trim();
+      const userEmail = email.value.trim();
+
+      if (!name) throw new Error("Please enter your full name.");
+      if (phone.length < 8 || phone.length > 20) {
+        throw new Error("Please enter a valid WhatsApp number with country code.");
       }
 
       const result = await createUserWithEmailAndPassword(
-        auth, email.value.trim(), password.value
+        auth, userEmail, password.value
       );
 
-      await updateProfile(result.user, {
-        displayName: name
+      await updateProfile(result.user, { displayName: name });
+
+      await setDoc(doc(db, "users", result.user.uid), {
+        name: name,
+        email: userEmail,
+        whatsappNumber: phone
       });
 
-      await sendEmailVerification(result.user);
-      showMessage("Account created! Please check your email for verification.");
-    } else {
-      await signInWithEmailAndPassword(
-        auth, email.value.trim(), password.value
-      );
-      showMessage("Login successful!");
+      let verificationMessage =
+        "Account created. Please check your email for verification.";
+
+      try {
+        await sendEmailVerification(result.user);
+      } catch (verificationError) {
+        verificationMessage =
+          "Account created, but verification email could not be sent. You can request it later.";
+      }
+
+      authOperationInProgress = false;
+
+      showUserScreen(result.user, {
+        name: name,
+        email: userEmail,
+        whatsappNumber: phone
+      });
+
+      showMessage(verificationMessage);
+      return;
     }
+
+    await signInWithEmailAndPassword(
+      auth, email.value.trim(), password.value
+    );
+    showMessage("Login successful!");
   } catch (error) {
+    authOperationInProgress = false;
+
     const messages = {
       "auth/email-already-in-use": "This email is already registered.",
       "auth/invalid-email": "Please enter a valid email address.",
       "auth/weak-password": "Please choose a stronger password.",
       "auth/invalid-credential": "Email or password is incorrect.",
-      "auth/too-many-requests": "Too many attempts. Please try again later."
+      "auth/too-many-requests": "Too many attempts. Please try again later.",
+      "permission-denied": "Firestore permission denied. Please check and publish your Firestore Rules."
     };
 
     showMessage(
-      messages[error.code] || "Something went wrong. Please try again.",
+      messages[error.code] || error.message || "Something went wrong. Please try again.",
       true
     );
+
+    if (auth.currentUser) {
+      await handleAuthenticatedUser(auth.currentUser);
+    }
   }
 });
 
@@ -494,19 +480,52 @@ getRedirectResult(auth).catch((error) => {
   showMessage("Google sign-in was not completed. Please try again.", true);
 });
 
-onAuthStateChanged(auth, (user) => {
-  if (user) {
-    authBox.style.display = "none";
-    userPanel.style.display = "block";
-    userName.textContent = "Name: " + (user.displayName || "User");
-    userEmail.textContent = "Email: " + user.email;
-    verifyMessage.textContent = user.emailVerified
-      ? "Email verified."
-      : "Please verify your email using the link sent to your inbox.";
-  } else {
-    authBox.style.display = "block";
-    userPanel.style.display = "none";
+profileSetupForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  if (!currentUser) {
+    showSetupMessage("Please sign in again.", true);
+    return;
   }
+
+  const phone = setupWhatsApp.value.trim();
+
+  if (phone.length < 8 || phone.length > 20) {
+    showSetupMessage("Please enter a valid WhatsApp number with country code.", true);
+    return;
+  }
+
+  showSetupMessage("Saving your profile...");
+
+  try {
+    const userRef = doc(db, "users", currentUser.uid);
+    const userSnap = await getDoc(userRef);
+
+    if (userSnap.exists()) {
+      await updateDoc(userRef, { whatsappNumber: phone });
+    } else {
+      await setDoc(userRef, {
+        name: currentUser.displayName || "User",
+        email: currentUser.email || "",
+        whatsappNumber: phone
+      });
+    }
+
+    const savedProfile = (await getDoc(userRef)).data();
+    showUserScreen(currentUser, savedProfile);
+  } catch (error) {
+    showSetupMessage(
+      error.code === "permission-denied"
+        ? "Permission denied. Please check whether Firestore Rules are published."
+        : "Could not save your profile. Please try again.",
+      true
+    );
+  }
+});
+
+onAuthStateChanged(auth, (user) => {
+  if (authOperationInProgress) return;
+  handleAuthenticatedUser(user);
 });
 
 logoutBtn.addEventListener("click", async () => {
