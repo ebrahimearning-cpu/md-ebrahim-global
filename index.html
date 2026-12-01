@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -322,6 +321,23 @@ authBox.style.display = "none";
 userPanel.style.display = "none";
 }
 
+// Google Login-এর পর সরাসরি Home Page দেখানো
+function showHomeAfterGoogleLogin() {
+hideAllAccountPanels();
+window.location.hash = "home";
+window.scrollTo({
+top: 0,
+behavior: "smooth"
+});
+}
+
+// Google ব্যবহারকারী শনাক্ত করা
+function isGoogleUser(user) {
+return user.providerData.some(
+provider => provider.providerId === "google.com"
+);
+}
+
 function showUserScreen(user, profile = {}) {
 hideAllAccountPanels();
 userPanel.style.display = "block";
@@ -340,7 +356,31 @@ verifyMessage.textContent = user.emailVerified
 : "Please verify your email using the link sent to your inbox.";
 }
 
-// Read or create the user's Firestore profile.
+// Firebase-এ প্রোফাইল সংরক্ষণ
+async function saveUserProfile(user) {
+const userRef = doc(db, "users", user.uid);
+const userSnap = await getDoc(userRef);
+
+const oldProfile = userSnap.exists()
+? userSnap.data()
+: {};
+
+const updatedProfile = {
+name: oldProfile.name || user.displayName || "User",
+email: user.email || oldProfile.email || ""
+};
+
+await setDoc(userRef, updatedProfile, {
+merge: true
+});
+
+return {
+...oldProfile,
+...updatedProfile
+};
+}
+
+// Login করা ব্যবহারকারীকে দেখানো
 async function handleAuthenticatedUser(user) {
 if (!user) {
 currentUser = null;
@@ -352,26 +392,25 @@ return;
 currentUser = user;
 
 try {
-const userRef = doc(db, "users", user.uid);
-const userSnap = await getDoc(userRef);
+const profile = await saveUserProfile(user);
 
-const profile = userSnap.exists() ? userSnap.data() : {};
+// Google Login হলে সরাসরি Home Page
+if (isGoogleUser(user)) {
+showHomeAfterGoogleLogin();
+return;
+}
 
-const updatedProfile = {
-name: profile.name || user.displayName || "User",
-email: user.email || profile.email || ""
-};
-
-await setDoc(userRef, updatedProfile, { merge: true });
-
-showUserScreen(user, {
-...profile,
-...updatedProfile
-});
+// Email/Password Login হলে আগের Profile
+showUserScreen(user, profile);
 
 } catch (error) {
 console.error("Profile error:", error);
+
+if (isGoogleUser(user)) {
+showHomeAfterGoogleLogin();
+} else {
 showUserScreen(user, {});
+}
 }
 }
 
@@ -397,7 +436,10 @@ switchText.textContent = isRegister
 
 switchBtn.textContent = isRegister ? "Login" : "Register";
 
-password.autocomplete = isRegister ? "new-password" : "current-password";
+password.autocomplete = isRegister
+? "new-password"
+: "current-password";
+
 password.type = "password";
 togglePassword.textContent = "Show";
 
@@ -529,31 +571,16 @@ submitBtn.disabled = false;
 googleBtn.addEventListener("click", async () => {
 showMessage("Opening Google sign-in...");
 googleBtn.disabled = true;
+authOperationInProgress = true;
 
 try {
 const result = await signInWithPopup(auth, googleProvider);
-const user = result.user;
 
-const userRef = doc(db, "users", user.uid);
-const userSnap = await getDoc(userRef);
+// Firestore-এ Google ব্যবহারকারীর প্রোফাইল সেভ
+await saveUserProfile(result.user);
 
-const oldProfile = userSnap.exists()
-? userSnap.data()
-: {};
-
-const profile = {
-name: oldProfile.name || user.displayName || "User",
-email: user.email || oldProfile.email || ""
-};
-
-await setDoc(userRef, profile, { merge: true });
-
-showUserScreen(user, {
-...oldProfile,
-...profile
-});
-
-showMessage("Google login successful!");
+// সরাসরি Home Page-এ পাঠানো
+showHomeAfterGoogleLogin();
 
 } catch (error) {
 console.error("Google login error:", error);
@@ -570,7 +597,7 @@ const messages = {
 "auth/unauthorized-domain":
 "This website domain is not authorized in Firebase.",
 "permission-denied":
-"Firestore permission denied. Please check Firestore Rules."
+"Firestore permission denied. Please check your Firestore Rules."
 };
 
 showMessage(
@@ -580,6 +607,7 @@ true
 );
 
 } finally {
+authOperationInProgress = false;
 googleBtn.disabled = false;
 }
 });
@@ -595,6 +623,7 @@ logoutBtn.addEventListener("click", async () => {
 try {
 await signOut(auth);
 showMessage("You have logged out.");
+window.location.hash = "account";
 } catch (error) {
 console.error(error);
 verifyMessage.textContent = "Logout failed. Please try again.";
