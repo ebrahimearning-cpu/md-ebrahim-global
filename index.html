@@ -70,7 +70,7 @@ nav{justify-content:center}
 <a href="#products">Products</a>
 <a href="#courses">Courses</a>
 <a href="#prayer">Prayer Times</a>
-<a href="#account">Account</a>
+<a href="#account" id="accountNav">Account</a>
 <a href="#contact">Contact</a>
 </nav>
 </header>
@@ -296,11 +296,14 @@ const userWhatsApp = document.getElementById("userWhatsApp");
 const verifyMessage = document.getElementById("verifyMessage");
 const logoutBtn = document.getElementById("logoutBtn");
 const togglePassword = document.getElementById("togglePassword");
+const accountNav = document.getElementById("accountNav");
 
 let isRegister = false;
 let authOperationInProgress = false;
 let currentUser = null;
+let currentProfile = {};
 
+// Phone setup
 const phoneInput = window.intlTelInput(whatsappNumber, {
 initialCountry: "bd",
 separateDialCode: true,
@@ -321,25 +324,28 @@ authBox.style.display = "none";
 userPanel.style.display = "none";
 }
 
-// Google Login-এর পর সরাসরি Home Page দেখানো
+// Home Page
 function showHomeAfterGoogleLogin() {
 hideAllAccountPanels();
+
 window.location.hash = "home";
-window.scrollTo({
-top: 0,
+
+document.getElementById("home").scrollIntoView({
 behavior: "smooth"
 });
 }
 
-// Google ব্যবহারকারী শনাক্ত করা
+// Google account check
 function isGoogleUser(user) {
 return user.providerData.some(
 provider => provider.providerId === "google.com"
 );
 }
 
+// Show logged-in profile and Logout button
 function showUserScreen(user, profile = {}) {
 hideAllAccountPanels();
+
 userPanel.style.display = "block";
 
 userName.textContent =
@@ -349,14 +355,17 @@ userEmail.textContent =
 "Email: " + (profile.email || user.email || "");
 
 userWhatsApp.textContent =
-"WhatsApp: " + (profile.whatsappNumber || "Not added");
+profile.whatsappNumber
+? "WhatsApp: " + profile.whatsappNumber
+: "WhatsApp: Not added";
 
 verifyMessage.textContent = user.emailVerified
 ? "Email verified."
-: "Please verify your email using the link sent to your inbox.";
+: "Email not verified.";
+
 }
 
-// Firebase-এ প্রোফাইল সংরক্ষণ
+// Save profile to Firestore
 async function saveUserProfile(user) {
 const userRef = doc(db, "users", user.uid);
 const userSnap = await getDoc(userRef);
@@ -380,39 +389,64 @@ return {
 };
 }
 
-// Login করা ব্যবহারকারীকে দেখানো
+// Handle authenticated user
 async function handleAuthenticatedUser(user) {
 if (!user) {
 currentUser = null;
+currentProfile = {};
+
 hideAllAccountPanels();
 authBox.style.display = "block";
+
 return;
 }
 
 currentUser = user;
 
 try {
-const profile = await saveUserProfile(user);
-
-// Google Login হলে সরাসরি Home Page
-if (isGoogleUser(user)) {
-showHomeAfterGoogleLogin();
-return;
-}
-
-// Email/Password Login হলে আগের Profile
-showUserScreen(user, profile);
-
-} catch (error) {
-console.error("Profile error:", error);
+currentProfile = await saveUserProfile(user);
 
 if (isGoogleUser(user)) {
 showHomeAfterGoogleLogin();
 } else {
-showUserScreen(user, {});
+showUserScreen(user, currentProfile);
+}
+
+} catch (error) {
+console.error("Profile error:", error);
+
+currentProfile = {
+name: user.displayName || "User",
+email: user.email || ""
+};
+
+if (isGoogleUser(user)) {
+showHomeAfterGoogleLogin();
+} else {
+showUserScreen(user, currentProfile);
 }
 }
 }
+
+// Account menu click
+// Logged-in user sees profile and Logout.
+// Logged-out user sees Login/Register.
+accountNav.addEventListener("click", (event) => {
+event.preventDefault();
+
+window.location.hash = "account";
+
+if (currentUser) {
+showUserScreen(currentUser, currentProfile);
+} else {
+hideAllAccountPanels();
+authBox.style.display = "block";
+}
+
+document.getElementById("account").scrollIntoView({
+behavior: "smooth"
+});
+});
 
 // Registration / Login switch
 switchBtn.addEventListener("click", () => {
@@ -449,6 +483,7 @@ showMessage("");
 // Show / Hide password
 togglePassword.addEventListener("click", () => {
 const hidden = password.type === "password";
+
 password.type = hidden ? "text" : "password";
 togglePassword.textContent = hidden ? "Hide" : "Show";
 });
@@ -479,6 +514,7 @@ authForm.addEventListener("submit", async (event) => {
 event.preventDefault();
 
 showMessage("Please wait...");
+
 authOperationInProgress = true;
 submitBtn.disabled = true;
 
@@ -510,6 +546,13 @@ email: userEmail,
 whatsappNumber: phone
 });
 
+currentUser = result.user;
+currentProfile = {
+name: name,
+email: userEmail,
+whatsappNumber: phone
+};
+
 let verificationMessage =
 "Account created. Please check your email for verification.";
 
@@ -520,13 +563,9 @@ verificationMessage =
 "Account created, but verification email could not be sent.";
 }
 
-showUserScreen(result.user, {
-name: name,
-email: userEmail,
-whatsappNumber: phone
-});
-
+showUserScreen(result.user, currentProfile);
 showMessage(verificationMessage);
+
 return;
 }
 
@@ -567,19 +606,22 @@ submitBtn.disabled = false;
 }
 });
 
-// Google Login using Popup
+// Google Login
 googleBtn.addEventListener("click", async () => {
 showMessage("Opening Google sign-in...");
+
 googleBtn.disabled = true;
 authOperationInProgress = true;
 
 try {
 const result = await signInWithPopup(auth, googleProvider);
 
-// Firestore-এ Google ব্যবহারকারীর প্রোফাইল সেভ
-await saveUserProfile(result.user);
+currentUser = result.user;
 
-// সরাসরি Home Page-এ পাঠানো
+// Save Google user profile
+currentProfile = await saveUserProfile(result.user);
+
+// Go directly to Home Page
 showHomeAfterGoogleLogin();
 
 } catch (error) {
@@ -615,6 +657,7 @@ googleBtn.disabled = false;
 // Login status
 onAuthStateChanged(auth, async (user) => {
 if (authOperationInProgress) return;
+
 await handleAuthenticatedUser(user);
 });
 
@@ -622,8 +665,32 @@ await handleAuthenticatedUser(user);
 logoutBtn.addEventListener("click", async () => {
 try {
 await signOut(auth);
-showMessage("You have logged out.");
+
+currentUser = null;
+currentProfile = {};
+
+hideAllAccountPanels();
+authBox.style.display = "block";
+
+isRegister = false;
+
+fullName.style.display = "none";
+phoneField.style.display = "none";
+fullName.required = false;
+whatsappNumber.required = false;
+
+formTitle.textContent = "Login to Your Account";
+submitBtn.textContent = "Login";
+switchText.textContent = "Don't have an account?";
+switchBtn.textContent = "Register";
+
+password.value = "";
+email.value = "";
+
+showMessage("You have logged out successfully.");
+
 window.location.hash = "account";
+
 } catch (error) {
 console.error(error);
 verifyMessage.textContent = "Logout failed. Please try again.";
