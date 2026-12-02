@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,28 +7,30 @@
 <meta name="description" content="MD Ebrahim Global - Products, premium courses and online business.">
 <title>MD Ebrahim Global</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css">
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#fff9e9;color:#24352d;line-height:1.6}
 header{background:#075c38;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 .logo{font-size:23px;font-weight:bold}
-nav{display:flex;flex-wrap:wrap;gap:16px}
+nav{display:flex;flex-wrap:wrap;gap:14px}
 nav a{color:white;text-decoration:none;font-size:14px}
 .hero{text-align:center;padding:75px 20px;background:linear-gradient(135deg,#f5d99a,#b8d9b7)}
 .hero h1{color:#073b28;font-size:36px;margin-bottom:12px}
 .hero p{max-width:600px;margin:auto;font-size:17px}
-.btn{display:inline-block;margin-top:22px;padding:12px 25px;background:#d97706;color:white;text-decoration:none;border:none;border-radius:7px;font-weight:bold;cursor:pointer}
+.btn{display:inline-block;margin-top:18px;padding:12px 25px;background:#d97706;color:white;text-decoration:none;border:none;border-radius:7px;font-weight:bold;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:not-allowed}
 section{padding:55px 5%}
 .section-title{text-align:center;color:#075c38;font-size:29px;margin-bottom:30px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;max-width:1100px;margin:auto}
-.card{background:white;padding:25px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,.08);text-align:center;border-bottom:4px solid #d97706}
+.card{background:white;padding:25px;border-radius:12px;box-shadow:0 4px 15px #00000012;text-align:center;border-bottom:4px solid #d97706}
 .card h3{color:#075c38;margin-bottom:10px}
 .card p{color:#58665e}
 .price{color:#d97706;font-size:20px;font-weight:bold;margin-top:12px}
 .prayer{background:#e8f0e5;text-align:center}
 .prayer p{margin:10px 0}
-.account{text-align:center;background:#f5f1e5}
-.auth-box{background:white;max-width:430px;margin:auto;padding:28px;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.09)}
+.account{background:#f5f1e5;text-align:center}
+.auth-box{background:white;max-width:450px;margin:auto;padding:28px;border-radius:14px;box-shadow:0 4px 18px #00000012}
 .auth-box input{width:100%;padding:13px;margin:9px 0;border:1px solid #ccc;border-radius:7px;font-size:15px}
 .auth-box button{width:100%;margin-top:12px}
 .password-wrap{position:relative}
@@ -35,13 +38,13 @@ section{padding:55px 5%}
 .password-wrap button{position:absolute;right:8px;top:15px;width:auto;margin:0;padding:5px 8px;background:transparent;color:#075c38;border:none;cursor:pointer}
 .auth-switch{margin-top:18px;font-size:14px}
 .auth-switch button{width:auto;margin:0;padding:5px 10px;background:transparent;color:#075c38;border:none;font-weight:bold;cursor:pointer}
-.google-btn{background:#fff;color:#333;border:1px solid #ccc}
+.google-btn{background:white;color:#333;border:1px solid #ccc}
 #authMessage{margin-top:15px;font-size:14px;overflow-wrap:anywhere}
 #userPanel{display:none}
 .phone-field{width:100%;margin:9px 0;text-align:left}
 .phone-field .iti{width:100%;display:block}
 .phone-field input{width:100%;height:48px;margin:0;padding-top:12px;padding-bottom:12px}
-.phone-help{font-size:12px;color:#66736b;margin-top:7px;line-height:1.5}
+.phone-help{font-size:12px;color:#66736b;margin-top:7px}
 .iti__dropdown-content{z-index:10000}
 footer{background:#073b28;color:white;padding:40px 5% 20px}
 .footer-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:30px;max-width:1100px;margin:auto}
@@ -51,30 +54,44 @@ footer a{color:#ffd88a;text-decoration:none}
 .footer-link{display:block;margin-top:9px}
 .copyright{text-align:center;border-top:1px solid #527363;margin-top:30px;padding-top:18px;font-size:13px}
 
-/* Wallet dashboard preview */
-.wallet-wrap{max-width:900px;margin:24px auto 0;text-align:left}
-.wallet-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.wallet-head h3{color:#075c38;font-size:22px}
-.demo-tag{background:#fff0d5;color:#87500a;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold}
-.wallet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.wallet-card{background:#fff;border:1px solid #e8e4d8;border-radius:13px;padding:20px;box-shadow:0 3px 12px rgba(0,0,0,.05)}
-.wallet-card h4{color:#526258;font-size:14px;margin-bottom:8px}
-.wallet-amount{font-size:28px;font-weight:bold;color:#075c38}
-.wallet-sub{font-size:12px;color:#758078;margin-top:5px}
+/* Dashboard */
+.dashboard{max-width:1050px;margin:25px auto 0;text-align:left}
+.welcome-card{background:#e8f0e5;border-radius:12px;padding:20px;margin-bottom:20px}
+.welcome-card h3{color:#075c38;margin-bottom:8px}
+.dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.dash-card{background:white;border:1px solid #e8e4d8;border-radius:12px;padding:20px;box-shadow:0 3px 12px #00000008}
+.dash-card h4{color:#075c38;margin-bottom:8px}
+.dash-card p{font-size:13px;color:#66736b}
+.dash-value{font-size:23px;color:#d97706;font-weight:bold;margin-top:8px}
+.demo-tag{display:inline-block;background:#fff0d5;color:#87500a;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:bold}
+.dashboard-heading{color:#075c38;margin:25px 0 14px}
+.wallet-card{background:white;border:1px solid #e8e4d8;border-radius:13px;padding:20px}
+.wallet-card h4{color:#526258;font-size:14px}
+.wallet-amount{font-size:28px;font-weight:bold;color:#075c38;margin-top:8px}
 .wallet-card.myr .wallet-amount{color:#a65a08}
+.wallet-sub{font-size:12px;color:#758078;margin-top:5px}
 .wallet-info{background:#e8f0e5;padding:15px;border-radius:10px;margin:16px 0;font-size:13px;color:#375342}
 .wallet-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .wallet-action{background:white;border:1px solid #e8e4d8;border-radius:12px;padding:18px}
 .wallet-action h4{color:#075c38;margin-bottom:8px}
 .wallet-action p{font-size:13px;color:#66736b}
-.wallet-action button{width:100%;padding:10px;margin-top:12px;border:0;border-radius:7px;background:#075c38;color:white;font-weight:bold;cursor:pointer}
-.wallet-action button:disabled{background:#aab5ad;cursor:not-allowed}
-.wallet-history{background:#fff;border-radius:12px;padding:18px;margin-top:16px;overflow-x:auto}
+.wallet-action button{width:100%;padding:10px;margin-top:12px;border:0;border-radius:7px;background:#075c38;color:white;font-weight:bold}
+.wallet-action button:disabled{background:#aab5ad}
+.wallet-history{background:white;border-radius:12px;padding:18px;margin-top:16px;overflow-x:auto}
 .wallet-history h4{color:#075c38;margin-bottom:10px}
 .wallet-history table{width:100%;border-collapse:collapse;min-width:420px;font-size:13px}
 .wallet-history th,.wallet-history td{text-align:left;padding:10px;border-bottom:1px solid #eee}
-.wallet-history th{color:#647168}
 .wallet-note{font-size:12px;color:#69756d;margin-top:12px}
+.logout-btn{background:#9b2525}
+.admin-section{background:#f5f1e5}
+.admin-box{max-width:1050px;margin:auto}
+.admin-notice{background:#fff0d5;color:#87500a;padding:15px;border-radius:9px;margin-bottom:22px;text-align:center;font-size:13px}
+.admin-card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 12px #0000000d;border-bottom:4px solid #075c38}
+.admin-card h3{color:#075c38;margin-bottom:8px}
+.admin-card p{font-size:14px;color:#66736b}
+.admin-card span{display:inline-block;margin-top:12px;color:#d97706;font-weight:bold}
+#adminPanel{display:none}
+#adminNav{display:none}
 @media(max-width:600px){
 header{justify-content:center;text-align:center}
 nav{justify-content:center}
@@ -84,7 +101,9 @@ nav{justify-content:center}
 }
 </style>
 </head>
+
 <body>
+
 <header>
 <div class="logo">MD Ebrahim Global</div>
 <nav>
@@ -94,13 +113,15 @@ nav{justify-content:center}
 <a href="#prayer">Prayer Times</a>
 <a href="#account" id="accountNav">Account</a>
 <a href="#contact">Contact</a>
+<a href="#adminPanel" id="adminNav">Admin</a>
 </nav>
 </header>
 
 <section class="hero" id="home">
 <h1>Welcome to MD Ebrahim Global</h1>
 <p>Discover quality products, learn valuable skills and explore new opportunities with us.</p>
-<a href="#products" class="btn">Explore Now</a>
+<a href="#products" class="btn">Explore Products</a>
+<a href="#courses" class="btn">Explore Courses</a>
 </section>
 
 <section id="products">
@@ -124,80 +145,194 @@ nav{justify-content:center}
 
 <section class="prayer" id="prayer">
 <h2 class="section-title">Prayer Times</h2>
-<p>ফজর: --:--</p><p>সূর্যোদয়: --:--</p><p>যোহর: --:--</p><p>আসর: --:--</p><p>মাগরিব: --:--</p><p>ইশা: --:--</p>
+<p>ফজর: --:--</p>
+<p>সূর্যোদয়: --:--</p>
+<p>যোহর: --:--</p>
+<p>আসর: --:--</p>
+<p>মাগরিব: --:--</p>
+<p>ইশা: --:--</p>
 <p>Prayer time information will be connected later.</p>
 </section>
 
 <section class="account" id="account">
 <h2 class="section-title">Your Account</h2>
+
 <div class="auth-box" id="authBox">
 <h3 id="formTitle">Login to Your Account</h3>
 <form id="authForm">
 <input id="fullName" type="text" placeholder="Your Full Name" autocomplete="name" style="display:none;">
+
 <div class="phone-field" id="phoneField" style="display:none;">
 <input id="whatsappNumber" type="tel" placeholder="WhatsApp Number">
 <p class="phone-help">Select your country code and enter your number. Bangladesh: 019XXXXXXXX or 19XXXXXXXX.</p>
 </div>
+
 <input id="email" type="email" placeholder="Email Address" required autocomplete="email">
+
 <div class="password-wrap">
 <input id="password" type="password" placeholder="Password (minimum 6 characters)" required minlength="6" autocomplete="current-password">
 <button type="button" id="togglePassword">Show</button>
 </div>
+
 <button class="btn" type="submit" id="submitBtn">Login</button>
 </form>
+
 <button class="btn google-btn" type="button" id="googleBtn">Continue with Google</button>
-<div class="auth-switch"><span id="switchText">Don't have an account?</span><button type="button" id="switchBtn">Register</button></div>
+
+<div class="auth-switch">
+<span id="switchText">Don't have an account?</span>
+<button type="button" id="switchBtn">Register</button>
+</div>
 <p id="authMessage" role="status"></p>
 </div>
 
 <div class="auth-box" id="userPanel">
-<h3>Welcome!</h3>
-<p id="userName"></p><p id="userEmail"></p><p id="userWhatsApp"></p><p id="verifyMessage"></p>
-<button class="btn" type="button" id="logoutBtn">Logout</button>
+<div class="welcome-card">
+<h3>Welcome to Your Dashboard!</h3>
+<p id="userName"></p>
+<p id="userEmail"></p>
+<p id="userWhatsApp"></p>
+<p id="verifyMessage"></p>
+</div>
 
-<div class="wallet-wrap" id="walletPanel">
-<div class="wallet-head"><h3>My Main Wallet</h3><span class="demo-tag">PREVIEW ONLY</span></div>
-<div class="wallet-grid">
+<div class="dashboard">
+<h3 class="dashboard-heading">My Dashboard</h3>
+<div class="dashboard-grid">
+<div class="dash-card">
+<h4>My Courses</h4>
+<p>Your purchased courses will appear here.</p>
+<div class="dash-value">0 Courses</div>
+</div>
+<div class="dash-card">
+<h4>My Referrals</h4>
+<p>People registered using your referral link.</p>
+<div class="dash-value">0 Referrals</div>
+</div>
+<div class="dash-card">
+<h4>My Earnings</h4>
+<p>Verified commission preview.</p>
+<div class="dash-value">৳0.00</div>
+</div>
+<div class="dash-card">
+<h4>My Profile</h4>
+<p>Your account information is saved in your profile.</p>
+<div class="dash-value">Active</div>
+</div>
+</div>
+
+<h3 class="dashboard-heading">My Main Wallet <span class="demo-tag">PREVIEW ONLY</span></h3>
+<div class="dashboard-grid">
 <div class="wallet-card">
 <h4>Bangladesh Wallet (BDT)</h4>
 <div class="wallet-amount">৳0.00</div>
-<div class="wallet-sub">Available balance · Pending: ৳0.00</div>
+<div class="wallet-sub">Available: ৳0.00 · Pending: ৳0.00</div>
 </div>
 <div class="wallet-card myr">
 <h4>Malaysia Wallet (MYR)</h4>
 <div class="wallet-amount">RM0.00</div>
-<div class="wallet-sub">Available balance · Pending: RM0.00</div>
+<div class="wallet-sub">Available: RM0.00 · Pending: RM0.00</div>
 </div>
 </div>
-<div class="wallet-info"><strong>Separate currency balances:</strong> BDT and MYR are shown separately. They are not combined or automatically converted. Minimum withdrawal: Bangladesh ৳100 · Malaysia RM20.</div>
+
+<div class="wallet-info">
+<strong>Separate currency balances:</strong> BDT and MYR are shown separately. They are not combined or automatically converted.<br>
+Minimum withdrawal preview: Bangladesh ৳100 · Malaysia RM20.
+</div>
+
 <div class="wallet-actions">
-<div class="wallet-action"><h4>Request BDT Withdrawal</h4><p>Minimum request: ৳100. Requests are not active in this preview.</p><button type="button" disabled>Withdrawal unavailable</button></div>
-<div class="wallet-action"><h4>Request MYR Withdrawal</h4><p>Minimum request: RM20. Requests are not active in this preview.</p><button type="button" disabled>Withdrawal unavailable</button></div>
+<div class="wallet-action">
+<h4>BDT Withdrawal</h4>
+<p>Minimum amount: ৳100. Not connected yet.</p>
+<button type="button" disabled>Not Active</button>
 </div>
+<div class="wallet-action">
+<h4>MYR Withdrawal</h4>
+<p>Minimum amount: RM20. Not connected yet.</p>
+<button type="button" disabled>Not Active</button>
+</div>
+</div>
+
+<h3 class="dashboard-heading">Referral Commission Settings</h3>
+<div class="dashboard-grid">
+<div class="dash-card">
+<h4>Product Referral</h4>
+<p>Proposed commission rate</p>
+<div class="dash-value">2%</div>
+</div>
+<div class="dash-card">
+<h4>Paid Course Referral</h4>
+<p>Proposed commission rate</p>
+<div class="dash-value">30%</div>
+</div>
+</div>
+
 <div class="wallet-history">
 <h4>Transaction History</h4>
-<table><thead><tr><th>Date</th><th>Description</th><th>Currency</th><th>Amount</th><th>Status</th></tr></thead>
-<tbody><tr><td>—</td><td>No transactions yet</td><td>—</td><td>—</td><td>—</td></tr></tbody></table>
-<p class="wallet-note">Wallet preview only. These balances are placeholders, not real funds. Deposits, commissions, payments and withdrawals are not connected.</p>
+<table>
+<thead><tr><th>Date</th><th>Description</th><th>Currency</th><th>Amount</th><th>Status</th></tr></thead>
+<tbody><tr><td>—</td><td>No transactions yet</td><td>—</td><td>—</td><td>—</td></tr></tbody>
+</table>
+<p class="wallet-note">Dashboard and wallet are visual previews. These are not real funds or confirmed earnings. Payment, commission and withdrawal services are not connected.</p>
 </div>
+</div>
+
+<button class="btn logout-btn" type="button" id="logoutBtn">Logout</button>
+</div>
+</section>
+
+<section id="adminPanel" class="admin-section">
+<h2 class="section-title">Admin Panel Preview</h2>
+<div class="admin-box">
+<div class="admin-notice">
+<strong>PREVIEW ONLY</strong><br>
+This panel is a visual preview. Real admin permissions and management actions are not active. A secure server-side admin system is required before enabling them.
+</div>
+
+<div class="cards">
+<div class="admin-card"><h3>Products Management</h3><p>Add, edit and manage product information and separate BDT/MYR prices.</p><span>Preview only</span></div>
+<div class="admin-card"><h3>Courses Management</h3><p>Manage course information, course access and prices.</p><span>Preview only</span></div>
+<div class="admin-card"><h3>Orders Management</h3><p>Review orders and payment status.</p><span>Preview only</span></div>
+<div class="admin-card"><h3>Referral Settings</h3><p>Proposed product commission: 2%. Paid course commission: 30%. Rates can be configured later.</p><span>Preview only</span></div>
+<div class="admin-card"><h3>Wallet Management</h3><p>Separate BDT and MYR balance overview.</p><span>Preview only</span></div>
+<div class="admin-card"><h3>Withdrawal Requests</h3><p>Review withdrawal requests and their status.</p><span>Preview only</span></div>
+<div class="admin-card"><h3>Customer Accounts</h3><p>View account profile and course access information.</p><span>Preview only</span></div>
+<div class="admin-card"><h3>Website Settings</h3><p>Manage website information, appearance and content.</p><span>Preview only</span></div>
 </div>
 </div>
 </section>
 
 <footer id="contact">
 <div class="footer-content">
-<div><h3>Customer Support</h3><p>Need help? Contact our support team.</p><p>WhatsApp: +880 1907022539</p><a href="https://wa.me/8801907022539" target="_blank" rel="noopener">Chat with Support</a></div>
-<div><h3>Website Developer</h3><p><strong>🇧🇩 MD Ebrahim 🇲🇾</strong></p><p>Website Developer</p><p>Bangladeshi citizen currently in Malaysia, interested in web development and online business.</p><p>Want a modern website for your business? Contact me directly.</p><p>WhatsApp: +60 11-2764 0732</p>
+<div>
+<h3>Customer Support</h3>
+<p>Need help? Contact our support team.</p>
+<p>WhatsApp: +880 1907022539</p>
+<a href="https://wa.me/8801907022539" target="_blank" rel="noopener">Chat with Support</a>
+</div>
+
+<div>
+<h3>Website Developer</h3>
+<p><strong>🇧🇩 MD Ebrahim 🇲🇾</strong></p>
+<p>Website Developer</p>
+<p>Bangladeshi citizen currently in Malaysia, interested in web development and online business.</p>
+<p>Want a modern website for your business? Contact me directly.</p>
+<p>WhatsApp: +60 11-2764 0732</p>
 <a class="footer-link" href="https://wa.me/601127640732" target="_blank" rel="noopener">Contact Developer on WhatsApp</a>
-<a class="footer-link" href="https://t.me/MDEbrahimDeveloper" target="_blank" rel="noopener">Telegram: @MDEbrahimDeveloper</a></div>
+<a class="footer-link" href="https://t.me/MDEbrahimDeveloper" target="_blank" rel="noopener">Telegram: @MDEbrahimDeveloper</a>
+</div>
 </div>
 <div class="copyright">© 2026 MD Ebrahim Global. All Rights Reserved.</div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/intlTelInput.min.js"></script>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import { getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut,updateProfile,sendEmailVerification } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {
+getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,
+GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut,
+updateProfile,sendEmailVerification
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import { getFirestore,doc,getDoc,setDoc } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -208,89 +343,312 @@ storageBucket: "online-business-5d726.firebasestorage.app",
 messagingSenderId: "260278899900",
 appId: "1:260278899900:web:5930716cbe6cd434ec6cb9"
 };
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),googleProvider=new GoogleAuthProvider();
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const googleProvider=new GoogleAuthProvider();
 googleProvider.setCustomParameters({prompt:"select_account"});
 
-const authForm=document.getElementById("authForm"),fullName=document.getElementById("fullName"),phoneField=document.getElementById("phoneField"),whatsappNumber=document.getElementById("whatsappNumber"),email=document.getElementById("email"),password=document.getElementById("password"),formTitle=document.getElementById("formTitle"),submitBtn=document.getElementById("submitBtn"),switchBtn=document.getElementById("switchBtn"),switchText=document.getElementById("switchText"),googleBtn=document.getElementById("googleBtn"),authMessage=document.getElementById("authMessage"),authBox=document.getElementById("authBox"),userPanel=document.getElementById("userPanel"),userName=document.getElementById("userName"),userEmail=document.getElementById("userEmail"),userWhatsApp=document.getElementById("userWhatsApp"),verifyMessage=document.getElementById("verifyMessage"),logoutBtn=document.getElementById("logoutBtn"),togglePassword=document.getElementById("togglePassword"),accountNav=document.getElementById("accountNav");
-let isRegister=false,authOperationInProgress=false,currentUser=null,currentProfile={};
+const authForm=document.getElementById("authForm");
+const fullName=document.getElementById("fullName");
+const phoneField=document.getElementById("phoneField");
+const whatsappNumber=document.getElementById("whatsappNumber");
+const email=document.getElementById("email");
+const password=document.getElementById("password");
+const formTitle=document.getElementById("formTitle");
+const submitBtn=document.getElementById("submitBtn");
+const switchBtn=document.getElementById("switchBtn");
+const switchText=document.getElementById("switchText");
+const googleBtn=document.getElementById("googleBtn");
+const authMessage=document.getElementById("authMessage");
+const authBox=document.getElementById("authBox");
+const userPanel=document.getElementById("userPanel");
+const userName=document.getElementById("userName");
+const userEmail=document.getElementById("userEmail");
+const userWhatsApp=document.getElementById("userWhatsApp");
+const verifyMessage=document.getElementById("verifyMessage");
+const logoutBtn=document.getElementById("logoutBtn");
+const togglePassword=document.getElementById("togglePassword");
+const accountNav=document.getElementById("accountNav");
+const adminPanel=document.getElementById("adminPanel");
+const adminNav=document.getElementById("adminNav");
 
-const phoneInput=window.intlTelInput(whatsappNumber,{initialCountry:"bd",separateDialCode:true,nationalMode:true,preferredCountries:["bd","my","us","gb"],loadUtils:()=>import("https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/utils.js")});
+let isRegister=false;
+let authOperationInProgress=false;
+let currentUser=null;
+let currentProfile={};
 
-function showMessage(message,isError=false){authMessage.textContent=message;authMessage.style.color=isError?"#b00020":"#075c38"}
-function hideAllAccountPanels(){authBox.style.display="none";userPanel.style.display="none"}
-function showHomeAfterGoogleLogin(){hideAllAccountPanels();window.location.hash="home";document.getElementById("home").scrollIntoView({behavior:"smooth"})}
-function isGoogleUser(user){return user.providerData.some(provider=>provider.providerId==="google.com")}
+const phoneInput=window.intlTelInput(whatsappNumber,{
+initialCountry:"bd",
+separateDialCode:true,
+nationalMode:true,
+preferredCountries:["bd","my","us","gb"],
+loadUtils:()=>import("https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/utils.js")
+});
+
+function showMessage(message,isError=false){
+authMessage.textContent=message;
+authMessage.style.color=isError?"#b00020":"#075c38";
+}
+
+function hideAllAccountPanels(){
+authBox.style.display="none";
+userPanel.style.display="none";
+}
+
+function showHomeAfterGoogleLogin(){
+hideAllAccountPanels();
+window.location.hash="home";
+document.getElementById("home").scrollIntoView({behavior:"smooth"});
+}
+
+function isGoogleUser(user){
+return user.providerData.some(provider=>provider.providerId==="google.com");
+}
+
+/*
+IMPORTANT:
+This UID check only displays an Admin Preview link.
+It is NOT secure admin authorization.
+No privileged admin actions are enabled here.
+*/
+const previewAdminUid="G6eIz8gAzrbqOpcH8JE0KxacnlE3";
+
+function updateAdminPreview(user){
+const show=!!user && user.uid===previewAdminUid;
+adminPanel.style.display=show?"block":"none";
+adminNav.style.display=show?"inline":"none";
+}
+
 function showUserScreen(user,profile={}){
-hideAllAccountPanels();userPanel.style.display="block";
+hideAllAccountPanels();
+userPanel.style.display="block";
 userName.textContent="Name: "+(profile.name||user.displayName||"User");
 userEmail.textContent="Email: "+(profile.email||user.email||"");
 userWhatsApp.textContent=profile.whatsappNumber?"WhatsApp: "+profile.whatsappNumber:"WhatsApp: Not added";
 verifyMessage.textContent=user.emailVerified?"Email verified.":"Email not verified.";
 }
+
 async function saveUserProfile(user){
-const userRef=doc(db,"users",user.uid),userSnap=await getDoc(userRef),oldProfile=userSnap.exists()?userSnap.data():{};
-const updatedProfile={name:oldProfile.name||user.displayName||"User",email:user.email||oldProfile.email||""};
+const userRef=doc(db,"users",user.uid);
+const userSnap=await getDoc(userRef);
+const oldProfile=userSnap.exists()?userSnap.data():{};
+const updatedProfile={
+name:oldProfile.name||user.displayName||"User",
+email:user.email||oldProfile.email||""
+};
 await setDoc(userRef,updatedProfile,{merge:true});
 return {...oldProfile,...updatedProfile};
 }
+
 async function handleAuthenticatedUser(user){
-if(!user){currentUser=null;currentProfile={};hideAllAccountPanels();authBox.style.display="block";return}
-currentUser=user;
-try{currentProfile=await saveUserProfile(user);if(isGoogleUser(user)){showHomeAfterGoogleLogin()}else{showUserScreen(user,currentProfile)}}
-catch(error){console.error("Profile error:",error);currentProfile={name:user.displayName||"User",email:user.email||""};if(isGoogleUser(user)){showHomeAfterGoogleLogin()}else{showUserScreen(user,currentProfile)}}
+if(!user){
+currentUser=null;
+currentProfile={};
+updateAdminPreview(null);
+hideAllAccountPanels();
+authBox.style.display="block";
+return;
 }
+currentUser=user;
+try{
+currentProfile=await saveUserProfile(user);
+updateAdminPreview(user);
+if(isGoogleUser(user)){
+showHomeAfterGoogleLogin();
+}else{
+showUserScreen(user,currentProfile);
+}
+}catch(error){
+console.error("Profile error:",error);
+currentProfile={name:user.displayName||"User",email:user.email||""};
+updateAdminPreview(user);
+if(isGoogleUser(user)){
+showHomeAfterGoogleLogin();
+}else{
+showUserScreen(user,currentProfile);
+}
+}
+}
+
 accountNav.addEventListener("click",event=>{
-event.preventDefault();window.location.hash="account";
-if(currentUser){showUserScreen(currentUser,currentProfile)}else{hideAllAccountPanels();authBox.style.display="block"}
+event.preventDefault();
+window.location.hash="account";
+if(currentUser){
+showUserScreen(currentUser,currentProfile);
+}else{
+hideAllAccountPanels();
+authBox.style.display="block";
+}
 document.getElementById("account").scrollIntoView({behavior:"smooth"});
 });
+
 switchBtn.addEventListener("click",()=>{
-isRegister=!isRegister;fullName.style.display=isRegister?"block":"none";phoneField.style.display=isRegister?"block":"none";fullName.required=isRegister;whatsappNumber.required=isRegister;
-formTitle.textContent=isRegister?"Create Your Account":"Login to Your Account";submitBtn.textContent=isRegister?"Register":"Login";switchText.textContent=isRegister?"Already have an account?":"Don't have an account?";switchBtn.textContent=isRegister?"Login":"Register";password.autocomplete=isRegister?"new-password":"current-password";password.type="password";togglePassword.textContent="Show";showMessage("");
+isRegister=!isRegister;
+fullName.style.display=isRegister?"block":"none";
+phoneField.style.display=isRegister?"block":"none";
+fullName.required=isRegister;
+whatsappNumber.required=isRegister;
+formTitle.textContent=isRegister?"Create Your Account":"Login to Your Account";
+submitBtn.textContent=isRegister?"Register":"Login";
+switchText.textContent=isRegister?"Already have an account?":"Don't have an account?";
+switchBtn.textContent=isRegister?"Login":"Register";
+password.autocomplete=isRegister?"new-password":"current-password";
+password.type="password";
+togglePassword.textContent="Show";
+showMessage("");
 });
-togglePassword.addEventListener("click",()=>{const hidden=password.type==="password";password.type=hidden?"text":"password";togglePassword.textContent=hidden?"Hide":"Show"});
+
+togglePassword.addEventListener("click",()=>{
+const hidden=password.type==="password";
+password.type=hidden?"text":"password";
+togglePassword.textContent=hidden?"Hide":"Show";
+});
+
 async function getInternationalPhone(){
-await phoneInput.promise;const country=phoneInput.getSelectedCountryData();let digits=whatsappNumber.value.replace(/\D/g,"");
-if(country.iso2==="bd"&&digits.startsWith("0")){digits=digits.substring(1);whatsappNumber.value=digits}
-const phone=phoneInput.getNumber();if(!phone||!/^\+[1-9]\d{7,14}$/.test(phone))throw new Error("Please enter a valid WhatsApp number.");return phone;
+await phoneInput.promise;
+const country=phoneInput.getSelectedCountryData();
+let digits=whatsappNumber.value.replace(/\D/g,"");
+if(country.iso2==="bd"&&digits.startsWith("0")){
+digits=digits.substring(1);
+whatsappNumber.value=digits;
 }
+const phone=phoneInput.getNumber();
+if(!phone||!/^\+[1-9]\d{7,14}$/.test(phone)){
+throw new Error("Please enter a valid WhatsApp number.");
+}
+return phone;
+}
+
 authForm.addEventListener("submit",async event=>{
-event.preventDefault();showMessage("Please wait...");authOperationInProgress=true;submitBtn.disabled=true;
+event.preventDefault();
+showMessage("Please wait...");
+authOperationInProgress=true;
+submitBtn.disabled=true;
+
 try{
 const userEmail=email.value.trim();
+
 if(isRegister){
-const name=fullName.value.trim();if(!name)throw new Error("Please enter your full name.");
-const phone=await getInternationalPhone(),result=await createUserWithEmailAndPassword(auth,userEmail,password.value);
+const name=fullName.value.trim();
+if(!name)throw new Error("Please enter your full name.");
+
+const phone=await getInternationalPhone();
+const result=await createUserWithEmailAndPassword(auth,userEmail,password.value);
+
 await updateProfile(result.user,{displayName:name});
-await setDoc(doc(db,"users",result.user.uid),{name:name,email:userEmail,whatsappNumber:phone});
-currentUser=result.user;currentProfile={name:name,email:userEmail,whatsappNumber:phone};
+await setDoc(doc(db,"users",result.user.uid),{
+name:name,
+email:userEmail,
+whatsappNumber:phone
+});
+
+currentUser=result.user;
+currentProfile={name:name,email:userEmail,whatsappNumber:phone};
+
 let verificationMessage="Account created. Please check your email for verification.";
-try{await sendEmailVerification(result.user)}catch(verificationError){verificationMessage="Account created, but verification email could not be sent."}
-showUserScreen(result.user,currentProfile);showMessage(verificationMessage);return;
+try{
+await sendEmailVerification(result.user);
+}catch(verificationError){
+verificationMessage="Account created, but verification email could not be sent.";
 }
-const result=await signInWithEmailAndPassword(auth,userEmail,password.value);await handleAuthenticatedUser(result.user);showMessage("Login successful!");
+
+showUserScreen(result.user,currentProfile);
+showMessage(verificationMessage);
+return;
+}
+
+const result=await signInWithEmailAndPassword(auth,userEmail,password.value);
+await handleAuthenticatedUser(result.user);
+showMessage("Login successful!");
+
 }catch(error){
 console.error(error);
-const messages={"auth/email-already-in-use":"This email is already registered.","auth/invalid-email":"Please enter a valid email address.","auth/weak-password":"Please choose a stronger password.","auth/invalid-credential":"Email or password is incorrect.","auth/too-many-requests":"Too many attempts. Please try again later.","permission-denied":"Firestore permission denied. Please check your Firestore Rules."};
+const messages={
+"auth/email-already-in-use":"This email is already registered.",
+"auth/invalid-email":"Please enter a valid email address.",
+"auth/weak-password":"Please choose a stronger password.",
+"auth/invalid-credential":"Email or password is incorrect.",
+"auth/too-many-requests":"Too many attempts. Please try again later.",
+"permission-denied":"Firestore permission denied. Please check your Firestore Rules."
+};
 showMessage(messages[error.code]||error.message||"Something went wrong. Please try again.",true);
-if(auth.currentUser)await handleAuthenticatedUser(auth.currentUser);
-}finally{authOperationInProgress=false;submitBtn.disabled=false}
+if(auth.currentUser){
+await handleAuthenticatedUser(auth.currentUser);
+}
+}finally{
+authOperationInProgress=false;
+submitBtn.disabled=false;
+}
 });
+
 googleBtn.addEventListener("click",async()=>{
-showMessage("Opening Google sign-in...");googleBtn.disabled=true;authOperationInProgress=true;
-try{const result=await signInWithPopup(auth,googleProvider);currentUser=result.user;currentProfile=await saveUserProfile(result.user);showHomeAfterGoogleLogin()}
-catch(error){
+showMessage("Opening Google sign-in...");
+googleBtn.disabled=true;
+authOperationInProgress=true;
+
+try{
+const result=await signInWithPopup(auth,googleProvider);
+currentUser=result.user;
+currentProfile=await saveUserProfile(result.user);
+updateAdminPreview(result.user);
+showHomeAfterGoogleLogin();
+}catch(error){
 console.error("Google login error:",error);
-const messages={"auth/popup-blocked":"Google popup was blocked. Please allow popups and try again.","auth/popup-closed-by-user":"Google sign-in window was closed. Please try again.","auth/cancelled-popup-request":"Another sign-in window is already open.","auth/account-exists-with-different-credential":"This email is already registered using another login method.","auth/unauthorized-domain":"This website domain is not authorized in Firebase.","permission-denied":"Firestore permission denied. Please check your Firestore Rules."};
+const messages={
+"auth/popup-blocked":"Google popup was blocked. Please allow popups and try again.",
+"auth/popup-closed-by-user":"Google sign-in window was closed. Please try again.",
+"auth/cancelled-popup-request":"Another sign-in window is already open.",
+"auth/account-exists-with-different-credential":"This email is already registered using another login method.",
+"auth/unauthorized-domain":"This website domain is not authorized in Firebase.",
+"permission-denied":"Firestore permission denied. Please check your Firestore Rules."
+};
 showMessage(messages[error.code]||(error.message||"Google sign-in failed. Please try again."),true);
-}finally{authOperationInProgress=false;googleBtn.disabled=false}
+}finally{
+authOperationInProgress=false;
+googleBtn.disabled=false;
+}
 });
-onAuthStateChanged(auth,async user=>{if(authOperationInProgress)return;await handleAuthenticatedUser(user)});
+
+onAuthStateChanged(auth,async user=>{
+if(authOperationInProgress)return;
+await handleAuthenticatedUser(user);
+});
+
 logoutBtn.addEventListener("click",async()=>{
-try{await signOut(auth);currentUser=null;currentProfile={};hideAllAccountPanels();authBox.style.display="block";isRegister=false;fullName.style.display="none";phoneField.style.display="none";fullName.required=false;whatsappNumber.required=false;formTitle.textContent="Login to Your Account";submitBtn.textContent="Login";switchText.textContent="Don't have an account?";switchBtn.textContent="Register";password.value="";email.value="";showMessage("You have logged out successfully.");window.location.hash="account"}
-catch(error){console.error(error);verifyMessage.textContent="Logout failed. Please try again."}
+try{
+await signOut(auth);
+currentUser=null;
+currentProfile={};
+updateAdminPreview(null);
+hideAllAccountPanels();
+authBox.style.display="block";
+isRegister=false;
+fullName.style.display="none";
+phoneField.style.display="none";
+fullName.required=false;
+whatsappNumber.required=false;
+formTitle.textContent="Login to Your Account";
+submitBtn.textContent="Login";
+switchText.textContent="Don't have an account?";
+switchBtn.textContent="Register";
+password.value="";
+email.value="";
+showMessage("You have logged out successfully.");
+window.location.hash="account";
+}catch(error){
+console.error(error);
+verifyMessage.textContent="Logout failed. Please try again.";
+}
 });
-fullName.style.display="none";phoneField.style.display="none";fullName.required=false;whatsappNumber.required=false;
+
+fullName.style.display="none";
+phoneField.style.display="none";
+fullName.required=false;
+whatsappNumber.required=false;
+updateAdminPreview(null);
 </script>
+
 </body>
 </html>
