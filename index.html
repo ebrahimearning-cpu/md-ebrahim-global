@@ -28,6 +28,23 @@ label{font-weight:600}.muted{color:#65746a;font-size:14px}.hidden{display:none!i
 #message.error{display:block;background:#ffe7e7;color:#8c2020}#message.ok{display:block;background:#e5f5e8;color:#14552c}
 footer{margin-top:30px}footer .grid{gap:22px}footer h3{margin-bottom:5px}
 @media(max-width:600px){header{display:block}nav{margin-top:12px}nav a{font-size:14px}}
+
+.dashboard-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:18px 0}
+.dashboard-nav button{margin:0;min-height:66px;text-align:left;background:#f5f8f3;color:#073b28;border:1px solid #dce7dd}
+.dashboard-nav button.active{background:#075c38;color:#fff;border-color:#075c38}
+.dashboard-nav button span{display:block;font-size:12px;font-weight:400;opacity:.85;margin-top:3px}
+.dashboard-view{background:#fff;padding:18px;border:1px solid #e3eae4;border-radius:12px;margin:14px 0}
+.dashboard-view h3{margin-top:0;color:#075c38}
+.dashboard-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.dashboard-actions button{margin:0}
+.dashboard-empty{background:#f5f8f3;border:1px dashed #b8c9bb;padding:22px 14px;border-radius:10px;text-align:center;color:#526457}
+.dashboard-empty strong{display:block;color:#075c38;font-size:17px;margin-bottom:4px}
+.profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.profile-grid input{margin-bottom:8px}
+.readonly-field{background:#f1f3f1;color:#66736a}
+.small-note{font-size:13px;color:#66736a}
+@media(max-width:600px){.dashboard-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-view{padding:14px}}
+
 </style>
 </head>
 <body>
@@ -84,20 +101,32 @@ footer{margin-top:30px}footer .grid{gap:22px}footer h3{margin-bottom:5px}
     <p><b>Email:</b> <span id="displayEmail"></span></p>
     <p><b>WhatsApp:</b> <span id="displayPhone">Not added</span></p>
     <p><b>Email status:</b> <span id="emailStatus"></span></p>
-    <div class="grid">
-      <div class="tile">My Courses<strong>0</strong></div>
-      <div class="tile">My Referrals<strong>0</strong></div>
-      <div class="tile">My Earnings<strong>৳0.00</strong></div>
-      <div class="tile">My Profile<strong>Active</strong></div>
+
+    <div class="dashboard-nav" aria-label="Dashboard navigation">
+      <button type="button" data-view="overview" class="active">Dashboard Home<span>Account overview</span></button>
+      <button type="button" data-view="courses">My Courses<span>Learning access</span></button>
+      <button type="button" data-view="referrals">My Referrals<span>Referral activity</span></button>
+      <button type="button" data-view="earnings">My Earnings<span>Commission summary</span></button>
+      <button type="button" data-view="profile">My Profile<span>Personal details</span></button>
+      <button type="button" data-view="wallet">My Wallet<span>BDT / MYR preview</span></button>
+      <button type="button" data-view="history">Transaction History<span>Account records</span></button>
     </div>
-    <h3>My Main Wallet — Preview</h3>
-    <div class="grid">
-      <div class="tile">Bangladesh Wallet (BDT)<strong>৳0.00</strong><small>Available / Pending: ৳0.00</small></div>
-      <div class="tile">Malaysia Wallet (MYR)<strong>RM0.00</strong><small>Available / Pending: RM0.00</small></div>
+
+    <div id="dashboardContent">
+      <div class="dashboard-view">
+        <h3>Account Overview</h3>
+        <div class="grid">
+          <button type="button" class="tile" data-view="courses">My Courses<strong>0</strong></button>
+          <button type="button" class="tile" data-view="referrals">My Referrals<strong>0</strong></button>
+          <button type="button" class="tile" data-view="earnings">My Earnings<strong>৳0.00</strong></button>
+          <button type="button" class="tile" data-view="profile">My Profile<strong>Active</strong></button>
+          <button type="button" class="tile" data-view="wallet">My Wallet<strong>Preview</strong></button>
+          <button type="button" class="tile" data-view="history">Transaction History<strong>View records</strong></button>
+        </div>
+        <p class="small-note">Choose an option above to view its details.</p>
+      </div>
     </div>
-    <p class="muted">Minimum withdrawal preview: BDT ৳100 · MYR RM20</p>
-    <p class="muted">Proposed referral rates: Product 2% · Paid Course 30%</p>
-    <h3>Transaction History</h3><p>No transactions yet.</p>
+
     <div id="adminPanel" class="hidden section">
       <h2>Admin Panel — Preview</h2>
       <div class="grid">
@@ -110,7 +139,7 @@ footer{margin-top:30px}footer .grid{gap:22px}footer h3{margin-bottom:5px}
     </div>
     <button id="logoutBtn" class="secondary" type="button">Logout</button>
   </div>
-  <p class="notice">Wallet balances, payments, commissions and withdrawals are visual previews only. No real funds or confirmed earnings are recorded.</p>
+  <p class="notice">Wallet balances, payments, commissions and withdrawals are visual previews only. No real funds or confirmed earnings are recorded.</p>Wallet balances, payments, commissions and withdrawals are visual previews only. No real funds or confirmed earnings are recorded.</p>
 </section>
 </main>
 
@@ -128,7 +157,7 @@ footer{margin-top:30px}footer .grid{gap:22px}footer h3{margin-bottom:5px}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey:"AIzaSyCL6FJDRdkXtveucz4zEEFIN2idGCt8IZ4",
@@ -148,6 +177,8 @@ const googleProvider = new GoogleAuthProvider();
 const $ = id => document.getElementById(id);
 let isRegister = false;
 let authBusy = false;
+let currentProfile = null;
+let currentUser = null;
 
 function showMessage(message, error=false) {
   $("message").textContent = message;
@@ -182,7 +213,109 @@ async function saveUserProfile(user, extra={}) {
   await setDoc(userRef, profile, { merge: true });
   return profile;
 }
+function openDashboardView(view) {
+  if (!currentUser || !currentProfile) return;
+  const content = $("dashboardContent");
+  document.querySelectorAll("[data-view]").forEach(button => {
+    button.classList.toggle("active", button.dataset.view === view && button.closest(".dashboard-nav") !== null);
+  });
+
+  const empty = (title, detail) => `
+    <div class="dashboard-view">
+      <h3>${title}</h3>
+      <div class="dashboard-empty"><strong>No data yet</strong>${detail}</div>
+      <div class="dashboard-actions"><button type="button" class="light" data-view="overview">Back to Dashboard</button></div>
+    </div>`;
+
+  if (view === "overview") {
+    content.innerHTML = `
+      <div class="dashboard-view">
+        <h3>Account Overview</h3>
+        <div class="grid">
+          <button type="button" class="tile" data-view="courses">My Courses<strong>0</strong></button>
+          <button type="button" class="tile" data-view="referrals">My Referrals<strong>0</strong></button>
+          <button type="button" class="tile" data-view="earnings">My Earnings<strong>৳0.00</strong></button>
+          <button type="button" class="tile" data-view="profile">My Profile<strong>Active</strong></button>
+          <button type="button" class="tile" data-view="wallet">My Wallet<strong>Preview</strong></button>
+          <button type="button" class="tile" data-view="history">Transaction History<strong>View records</strong></button>
+        </div>
+        <p class="small-note">Choose an option above to view its details.</p>
+      </div>`;
+  } else if (view === "courses") {
+    content.innerHTML = empty("My Courses", "Your purchased or enrolled courses will appear here after course enrollment is connected.");
+  } else if (view === "referrals") {
+    content.innerHTML = `
+      <div class="dashboard-view">
+        <h3>My Referrals</h3>
+        <div class="dashboard-empty"><strong>No referral activity yet</strong>Referral tracking and verified referral records have not been connected yet.</div>
+        <p class="small-note">A referral link shown before secure tracking is connected would not reliably record referrals or commissions, so no active link is being issued here.</p>
+        <div class="dashboard-actions"><button type="button" class="light" data-view="overview">Back to Dashboard</button></div>
+      </div>`;
+  } else if (view === "earnings") {
+    content.innerHTML = empty("My Earnings", "Verified commissions and earning records will appear here when the secure referral and payment systems are connected.");
+  } else if (view === "wallet") {
+    content.innerHTML = `
+      <div class="dashboard-view">
+        <h3>My Main Wallet — Preview Only</h3>
+        <div class="grid">
+          <div class="tile">Bangladesh Wallet (BDT)<strong>৳0.00</strong><small>Available: ৳0.00 · Pending: ৳0.00</small></div>
+          <div class="tile">Malaysia Wallet (MYR)<strong>RM0.00</strong><small>Available: RM0.00 · Pending: RM0.00</small></div>
+        </div>
+        <p class="small-note">These are display previews only. No real balance, payment, commission, or withdrawal is being processed.</p>
+        <div class="dashboard-actions"><button type="button" class="light" data-view="overview">Back to Dashboard</button></div>
+      </div>`;
+  } else if (view === "history") {
+    content.innerHTML = empty("Transaction History", "There are no transaction records to show. Verified records will appear here when payment services are connected.");
+  } else if (view === "profile") {
+    content.innerHTML = `
+      <div class="dashboard-view">
+        <h3>My Profile</h3>
+        <form id="profileForm">
+          <div class="profile-grid">
+            <div><label for="profileName">Full Name</label><input id="profileName" value="${escapeHtml(currentProfile.name || "")}" required maxlength="80"></div>
+            <div><label for="profilePhone">WhatsApp Number</label><input id="profilePhone" type="tel" value="${escapeHtml(currentProfile.whatsappNumber || "")}" placeholder="+60..." maxlength="25"></div>
+            <div><label for="profileEmail">Email (cannot be changed here)</label><input id="profileEmail" class="readonly-field" value="${escapeHtml(currentUser.email || "")}" readonly></div>
+          </div>
+          <p class="small-note">For security, email and password changes are not available in this profile form.</p>
+          <button type="submit">Save Profile</button>
+          <button type="button" class="light" data-view="overview">Back to Dashboard</button>
+        </form>
+      </div>`;
+    $("profileForm").addEventListener("submit", saveProfileChanges);
+  }
+}
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  }[char]));
+}
+async function saveProfileChanges(event) {
+  event.preventDefault();
+  const name = $("profileName").value.trim();
+  const whatsappNumber = $("profilePhone").value.trim();
+  if (!name) {
+    showMessage("Please enter your full name.", true);
+    return;
+  }
+  const saveButton = $("profileForm").querySelector('button[type="submit"]');
+  saveButton.disabled = true;
+  try {
+    await updateDoc(doc(db, "users", currentUser.uid), { name, whatsappNumber });
+    currentProfile = { ...currentProfile, name, whatsappNumber };
+    $("displayName").textContent = name;
+    $("displayPhone").textContent = whatsappNumber || "Not added";
+    showMessage("Your profile has been updated.");
+    openDashboardView("profile");
+  } catch (error) {
+    console.error(error);
+    showMessage("Profile could not be saved. Your Firestore security rules may need to allow the account owner to update only name and whatsappNumber.", true);
+  } finally {
+    saveButton.disabled = false;
+  }
+}
 function showDashboard(user, profile) {
+  currentUser = user;
+  currentProfile = profile;
   $("authBox").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
   $("displayName").textContent = profile.name || user.displayName || "Member";
@@ -190,8 +323,11 @@ function showDashboard(user, profile) {
   $("displayPhone").textContent = profile.whatsappNumber || "Not added";
   $("emailStatus").textContent = user.emailVerified ? "Email verified" : "Not verified";
   $("adminPanel").classList.toggle("hidden", user.uid !== ADMIN_UID);
+  openDashboardView("overview");
 }
 function showLogin() {
+  currentUser = null;
+  currentProfile = null;
   $("dashboard").classList.add("hidden");
   $("authBox").classList.remove("hidden");
   $("adminPanel").classList.add("hidden");
@@ -207,6 +343,15 @@ async function handleUser(user) {
     showLogin();
   }
 }
+
+$("dashboardContent").addEventListener("click", event => {
+  const button = event.target.closest("[data-view]");
+  if (button) openDashboardView(button.dataset.view);
+});
+document.querySelector(".dashboard-nav").addEventListener("click", event => {
+  const button = event.target.closest("[data-view]");
+  if (button) openDashboardView(button.dataset.view);
+});
 
 $("switchBtn").addEventListener("click", () => setRegisterMode(!isRegister));
 $("togglePassword").addEventListener("click", () => {
@@ -275,7 +420,7 @@ $("logoutBtn").addEventListener("click", async () => {
     showMessage("You have logged out successfully.");
     location.hash = "account";
   } catch (error) {
-    showMessage(error.message || "Logout failed.", true);
+    showMessage(error.message || "Logout failed. Please try again.", true);
   }
 });
 
