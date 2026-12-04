@@ -41,6 +41,7 @@ footer{margin-top:30px}footer .grid{gap:22px}footer h3{margin-bottom:5px}
 .dashboard-empty strong{display:block;color:#075c38;font-size:17px;margin-bottom:4px}
 .profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .profile-grid input{margin-bottom:8px}
+.profile-bio{width:100%;min-height:110px;padding:12px;border:1px solid #cbd5cc;border-radius:8px;font:inherit;resize:vertical;margin:6px 0 13px}
 .readonly-field{background:#f1f3f1;color:#66736a}
 .small-note{font-size:13px;color:#66736a}.phone-row{display:grid;grid-template-columns:minmax(145px,45%) 1fr;gap:7px}.phone-row select,.country-select{width:100%;padding:12px;border:1px solid #cbd5cc;border-radius:8px;background:white;font-size:15px;margin:6px 0 13px;color:#243329}.phone-row input{min-width:0}.dashboard-actions{align-items:center}
 @media(max-width:600px){.dashboard-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-view{padding:14px}}
@@ -294,12 +295,16 @@ function openDashboardView(view) {
             <div><label for="profileCountry">WhatsApp Country</label><select id="profileCountry" class="country-select"><option value="+880">🇧🇩 Bangladesh (+880)</option><option value="+60">🇲🇾 Malaysia (+60)</option><option value="+966">🇸🇦 Saudi Arabia (+966)</option><option value="+971">🇦🇪 UAE (+971)</option><option value="+91">🇮🇳 India (+91)</option><option value="+92">🇵🇰 Pakistan (+92)</option><option value="+1">🇺🇸 USA/Canada (+1)</option><option value="+44">🇬🇧 United Kingdom (+44)</option><option value="+61">🇦🇺 Australia (+61)</option><option value="+65">🇸🇬 Singapore (+65)</option><option value="+49">🇩🇪 Germany (+49)</option><option value="+33">🇫🇷 France (+33)</option><option value="+90">🇹🇷 Türkiye (+90)</option></select><label for="profilePhone">WhatsApp Number</label><input id="profilePhone" type="tel" value="${escapeHtml(phoneNational(currentProfile.whatsappNumber || ""))}" placeholder="019XXXXXXXX" maxlength="25" inputmode="tel"></div>
             <div><label for="profileEmail">Email (cannot be changed here)</label><input id="profileEmail" class="readonly-field" value="${escapeHtml(currentUser.email || "")}" readonly></div>
           </div>
+          <label for="profileBio">About Me / Bio</label>
+          <textarea id="profileBio" class="profile-bio" maxlength="500" placeholder="Write a short introduction about yourself (maximum 500 characters)...">${escapeHtml(currentProfile.bio || "")}</textarea>
+          <p class="small-note"><span id="bioCount">${String(currentProfile.bio || "").length}</span>/500 characters. You can edit or clear your Bio anytime.</p>
           <p class="small-note">Email cannot be changed here. Password reset link will be sent to your registered email.</p>
           <button type="submit">Save Profile</button>
           <button type="button" class="light" data-view="overview">Back to Dashboard</button>
         </form>
       </div>`;
     $("profileCountry").value = detectCountry(currentProfile.whatsappNumber || "");
+    $("profileBio").addEventListener("input", () => { $("bioCount").textContent = String($("profileBio").value.length); });
     $("profileForm").addEventListener("submit", saveProfileChanges);
   }
 }
@@ -324,6 +329,7 @@ async function saveProfileChanges(event) {
   event.preventDefault();
   const name = $("profileName").value.trim();
   const whatsappNumber = normalizePhone($("profileCountry").value, $("profilePhone").value.trim());
+  const bio = $("profileBio").value.trim().slice(0, 500);
   if (!name) {
     showMessage("Please enter your full name.", true);
     return;
@@ -331,15 +337,15 @@ async function saveProfileChanges(event) {
   const saveButton = $("profileForm").querySelector('button[type="submit"]');
   saveButton.disabled = true;
   try {
-    await updateDoc(doc(db, "users", currentUser.uid), { name, whatsappNumber });
-    currentProfile = { ...currentProfile, name, whatsappNumber };
+    await updateDoc(doc(db, "users", currentUser.uid), { name, whatsappNumber, bio });
+    currentProfile = { ...currentProfile, name, whatsappNumber, bio };
     $("displayName").textContent = name;
     $("displayPhone").textContent = whatsappNumber || "Not added";
     showMessage("Your profile has been updated.");
     openDashboardView("profile");
   } catch (error) {
     console.error(error);
-    showMessage("Profile could not be saved. Your Firestore security rules may need to allow the account owner to update only name and whatsappNumber.", true);
+    showMessage("Profile could not be saved. Firestore Rules must allow the signed-in account owner to update the bio field as well as name and whatsappNumber.", true);
   } finally {
     saveButton.disabled = false;
   }
