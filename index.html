@@ -42,7 +42,7 @@ footer{margin-top:30px}footer .grid{gap:22px}footer h3{margin-bottom:5px}
 .profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .profile-grid input{margin-bottom:8px}
 .readonly-field{background:#f1f3f1;color:#66736a}
-.small-note{font-size:13px;color:#66736a}
+.small-note{font-size:13px;color:#66736a}.phone-row{display:grid;grid-template-columns:minmax(145px,45%) 1fr;gap:7px}.phone-row select,.country-select{width:100%;padding:12px;border:1px solid #cbd5cc;border-radius:8px;background:white;font-size:15px;margin:6px 0 13px;color:#243329}.phone-row input{min-width:0}.dashboard-actions{align-items:center}
 @media(max-width:600px){.dashboard-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-view{padding:14px}}
 
 </style>
@@ -86,13 +86,13 @@ footer{margin-top:30px}footer .grid{gap:22px}footer h3{margin-bottom:5px}
     <form id="authForm">
       <div id="nameWrap" class="hidden"><label for="fullName">Full Name</label><input id="fullName" autocomplete="name"></div>
       <label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
-      <div id="phoneWrap" class="hidden"><label for="whatsappNumber">WhatsApp Phone Number (include country code)</label><input id="whatsappNumber" type="tel" placeholder="+60 123456789" autocomplete="tel"></div>
+      <div id="phoneWrap" class="hidden"><label for="whatsappNumber">WhatsApp Number</label><div class="phone-row"><select id="phoneCountry" aria-label="Country code"><option value="+880" data-flag="🇧🇩">🇧🇩 Bangladesh (+880)</option><option value="+60" data-flag="🇲🇾">🇲🇾 Malaysia (+60)</option><option value="+966" data-flag="🇸🇦">🇸🇦 Saudi Arabia (+966)</option><option value="+971" data-flag="🇦🇪">🇦🇪 UAE (+971)</option><option value="+91" data-flag="🇮🇳">🇮🇳 India (+91)</option><option value="+92" data-flag="🇵🇰">🇵🇰 Pakistan (+92)</option><option value="+1" data-flag="🇺🇸">🇺🇸 USA/Canada (+1)</option><option value="+44" data-flag="🇬🇧">🇬🇧 United Kingdom (+44)</option><option value="+61" data-flag="🇦🇺">🇦🇺 Australia (+61)</option><option value="+65" data-flag="🇸🇬">🇸🇬 Singapore (+65)</option><option value="+49" data-flag="🇩🇪">🇩🇪 Germany (+49)</option><option value="+33" data-flag="🇫🇷">🇫🇷 France (+33)</option><option value="+90" data-flag="🇹🇷">🇹🇷 Türkiye (+90)</option><option value="+ other">🌐 Other country</option></select><input id="whatsappNumber" type="tel" placeholder="019XXXXXXXX" autocomplete="tel-national" inputmode="tel"></div><p class="small-note">Bangladesh: 019XXXXXXXX বা 19XXXXXXXX — দুটোই গ্রহণযোগ্য। দেশের কোড আলাদাভাবে যোগ হবে।</p></div>
       <label for="password">Password</label>
       <div style="display:flex;gap:6px"><input id="password" type="password" minlength="6" autocomplete="current-password" required><button type="button" class="light" id="togglePassword">Show</button></div>
       <button id="submitBtn" type="submit">Login</button>
     </form>
     <button id="googleBtn" class="secondary" type="button">Continue with Google</button>
-    <p><span id="switchText">Don't have an account?</span> <button id="switchBtn" class="light" type="button">Register</button></p>
+    <p><span id="switchText">Don't have an account?</span> <button id="switchBtn" class="light" type="button">Register</button></p><button id="forgotPasswordBtn" class="light" type="button">Forgot Password?</button>
     <p class="muted">Use your own account. Never share your password or verification code.</p>
   </div>
 
@@ -100,7 +100,7 @@ footer{margin-top:30px}footer .grid{gap:22px}footer h3{margin-bottom:5px}
     <h3>Welcome, <span id="displayName">Member</span>!</h3>
     <p><b>Email:</b> <span id="displayEmail"></span></p>
     <p><b>WhatsApp:</b> <span id="displayPhone">Not added</span></p>
-    <p><b>Email status:</b> <span id="emailStatus"></span></p>
+    <p><b>Email status:</b> <span id="emailStatus"></span></p><div class="dashboard-actions"><button id="changePasswordBtn" type="button" class="light">Change / Reset Password</button><button type="button" class="light" onclick="location.hash='home'">Go to Website Home</button></div>
 
     <div class="dashboard-nav" aria-label="Dashboard navigation">
       <button type="button" data-view="overview" class="active">Dashboard Home<span>Account overview</span></button>
@@ -135,11 +135,11 @@ footer{margin-top:30px}footer .grid{gap:22px}footer h3{margin-bottom:5px}
         <div class="tile">Orders<strong>Review later</strong></div>
         <div class="tile">Website Settings<strong>Configure later</strong></div>
       </div>
-      <p class="notice">This is only an interface preview. Admin data changes and financial operations are not enabled.</p>
+      <p class="notice">This is currently a preview. Real member management, account suspension/ban, admin-created accounts and member messaging require secure backend setup. No paid service has been enabled.</p>
     </div>
     <button id="logoutBtn" class="secondary" type="button">Logout</button>
   </div>
-  <p class="notice">Wallet balances, payments, commissions and withdrawals are visual previews only. No real funds or confirmed earnings are recorded.</p>Wallet balances, payments, commissions and withdrawals are visual previews only. No real funds or confirmed earnings are recorded.</p>
+  <p class="notice">Wallet balances, payments, commissions and withdrawals are visual previews only. No real funds or confirmed earnings are recorded.</p>
 </section>
 </main>
 
@@ -156,7 +156,7 @@ footer{margin-top:30px}footer .grid{gap:22px}footer h3{margin-bottom:5px}
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider, createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup, onAuthStateChanged, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -175,6 +175,24 @@ const db = getFirestore(app);
 const googleProvider = new GoogleAuthProvider();
 
 const $ = id => document.getElementById(id);
+const PHONE_COUNTRIES = ["+880","+60","+966","+971","+91","+92","+1","+44","+61","+65","+49","+33","+90"];
+function normalizePhone(countryCode, raw) {
+  let digits = String(raw || "").replace(/\D/g, "");
+  const cc = String(countryCode || "+880").replace(/\D/g, "");
+  if (!digits) return "";
+  if (digits.startsWith(cc)) return "+" + digits;
+  if (digits.startsWith("0")) digits = digits.slice(1);
+  return "+" + cc + digits;
+}
+function phoneNational(full) {
+  const value = String(full || "");
+  const code = PHONE_COUNTRIES.find(c => value.startsWith(c));
+  if (!code) return value.replace(/^\+/, "");
+  return value.slice(code.length).replace(/^0+/, "");
+}
+function detectCountry(full) {
+  return PHONE_COUNTRIES.find(c => String(full || "").startsWith(c)) || "+880";
+}
 let isRegister = false;
 let authBusy = false;
 let currentProfile = null;
@@ -273,14 +291,15 @@ function openDashboardView(view) {
         <form id="profileForm">
           <div class="profile-grid">
             <div><label for="profileName">Full Name</label><input id="profileName" value="${escapeHtml(currentProfile.name || "")}" required maxlength="80"></div>
-            <div><label for="profilePhone">WhatsApp Number</label><input id="profilePhone" type="tel" value="${escapeHtml(currentProfile.whatsappNumber || "")}" placeholder="+60..." maxlength="25"></div>
+            <div><label for="profileCountry">WhatsApp Country</label><select id="profileCountry" class="country-select"><option value="+880">🇧🇩 Bangladesh (+880)</option><option value="+60">🇲🇾 Malaysia (+60)</option><option value="+966">🇸🇦 Saudi Arabia (+966)</option><option value="+971">🇦🇪 UAE (+971)</option><option value="+91">🇮🇳 India (+91)</option><option value="+92">🇵🇰 Pakistan (+92)</option><option value="+1">🇺🇸 USA/Canada (+1)</option><option value="+44">🇬🇧 United Kingdom (+44)</option><option value="+61">🇦🇺 Australia (+61)</option><option value="+65">🇸🇬 Singapore (+65)</option><option value="+49">🇩🇪 Germany (+49)</option><option value="+33">🇫🇷 France (+33)</option><option value="+90">🇹🇷 Türkiye (+90)</option></select><label for="profilePhone">WhatsApp Number</label><input id="profilePhone" type="tel" value="${escapeHtml(phoneNational(currentProfile.whatsappNumber || ""))}" placeholder="019XXXXXXXX" maxlength="25" inputmode="tel"></div>
             <div><label for="profileEmail">Email (cannot be changed here)</label><input id="profileEmail" class="readonly-field" value="${escapeHtml(currentUser.email || "")}" readonly></div>
           </div>
-          <p class="small-note">For security, email and password changes are not available in this profile form.</p>
+          <p class="small-note">Email cannot be changed here. Password reset link will be sent to your registered email.</p>
           <button type="submit">Save Profile</button>
           <button type="button" class="light" data-view="overview">Back to Dashboard</button>
         </form>
       </div>`;
+    $("profileCountry").value = detectCountry(currentProfile.whatsappNumber || "");
     $("profileForm").addEventListener("submit", saveProfileChanges);
   }
 }
@@ -289,10 +308,22 @@ function escapeHtml(value) {
     "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
   }[char]));
 }
+async function sendResetLink(email) {
+  const address = String(email || "").trim();
+  if (!address) { showMessage("Enter your registered email address first.", true); return; }
+  try {
+    await sendPasswordResetEmail(auth, address);
+    showMessage("Password reset link sent. Please check your email inbox and spam folder.");
+  } catch (error) {
+    console.error(error);
+    const msg = error.code === "auth/user-not-found" ? "No account was found for this email." : (error.message || "Could not send password reset email.");
+    showMessage(msg, true);
+  }
+}
 async function saveProfileChanges(event) {
   event.preventDefault();
   const name = $("profileName").value.trim();
-  const whatsappNumber = $("profilePhone").value.trim();
+  const whatsappNumber = normalizePhone($("profileCountry").value, $("profilePhone").value.trim());
   if (!name) {
     showMessage("Please enter your full name.", true);
     return;
@@ -354,6 +385,8 @@ document.querySelector(".dashboard-nav").addEventListener("click", event => {
 });
 
 $("switchBtn").addEventListener("click", () => setRegisterMode(!isRegister));
+$("forgotPasswordBtn").addEventListener("click", () => sendResetLink($("email").value));
+$("changePasswordBtn").addEventListener("click", () => sendResetLink(currentUser?.email));
 $("togglePassword").addEventListener("click", () => {
   const field = $("password");
   field.type = field.type === "password" ? "text" : "password";
@@ -371,7 +404,7 @@ $("authForm").addEventListener("submit", async event => {
     const password = $("password").value;
     if (isRegister) {
       const name = $("fullName").value.trim();
-      const phone = $("whatsappNumber").value.trim();
+      const phone = normalizePhone($("phoneCountry").value, $("whatsappNumber").value.trim());
       if (!name || !phone) throw new Error("Please enter your full name and WhatsApp number.");
       const result = await createUserWithEmailAndPassword(auth, email, password);
       const profile = await saveUserProfile(result.user, {name, whatsappNumber: phone});
