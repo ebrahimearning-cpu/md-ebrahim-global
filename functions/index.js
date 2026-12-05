@@ -4,7 +4,7 @@
  * Region: Singapore (asia-southeast1)
  * Runtime: Node.js 22
  *
- * Prepared for GitHub only. Not deployed.
+ * Secure Admin Backend Foundation
  */
 
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
@@ -15,12 +15,18 @@ initializeApp();
 
 const REGION = "asia-southeast1";
 
-// Existing Admin account UID
+// Verified Admin UID from Firebase Authentication
 const ADMIN_UID = "G6elz0gAzvbqOpcH8JECMxacnl83";
 
-// One-time Admin setup
+/**
+ * One-time Admin Setup
+ * Only the verified Admin account can assign Admin permission.
+ */
 exports.setInitialAdmin = onCall(
-  { region: REGION, enforceAppCheck: false },
+  {
+    region: REGION,
+    enforceAppCheck: false
+  },
   async (request) => {
     if (!request.auth || request.auth.uid !== ADMIN_UID) {
       throw new HttpsError(
@@ -49,17 +55,26 @@ exports.setInitialAdmin = onCall(
     return {
       success: true,
       alreadyAdmin: false,
-      message: "Administrator permission assigned. Sign out and sign in again to refresh the token."
+      message:
+        "Administrator permission assigned. Sign out and sign in again to refresh the token."
     };
   }
 );
 
-// Check signed-in user's role
+/**
+ * Check the signed-in user's role.
+ */
 exports.getMyRole = onCall(
-  { region: REGION, enforceAppCheck: false },
+  {
+    region: REGION,
+    enforceAppCheck: false
+  },
   async (request) => {
     if (!request.auth) {
-      throw new HttpsError("unauthenticated", "Please sign in first.");
+      throw new HttpsError(
+        "unauthenticated",
+        "Please sign in first."
+      );
     }
 
     return {
@@ -70,12 +85,20 @@ exports.getMyRole = onCall(
   }
 );
 
-// Admin-only health check
+/**
+ * Admin-only Health Check
+ */
 exports.adminHealthCheck = onCall(
-  { region: REGION, enforceAppCheck: false },
+  {
+    region: REGION,
+    enforceAppCheck: false
+  },
   async (request) => {
     if (!request.auth) {
-      throw new HttpsError("unauthenticated", "Please sign in first.");
+      throw new HttpsError(
+        "unauthenticated",
+        "Please sign in first."
+      );
     }
 
     if (request.auth.token.admin !== true) {
