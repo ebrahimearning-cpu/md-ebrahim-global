@@ -227,7 +227,9 @@ async function saveUserProfile(user, extra={}) {
   const profile = {
     name: extra.name || old.name || user.displayName || "Member",
     email: user.email || old.email || "",
-    whatsappNumber: extra.whatsappNumber ?? old.whatsappNumber ?? ""
+    whatsappNumber: extra.whatsappNumber ?? old.whatsappNumber ?? "",
+    // Preserve Bio from Firestore when loading the member profile.
+    bio: typeof old.bio === "string" ? old.bio : ""
   };
   await setDoc(userRef, profile, { merge: true });
   return profile;
