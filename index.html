@@ -6,26 +6,38 @@
 <title>MD Ebrahim Global</title>
 <style>
 :root{--green:#075c38;--deep:#073b28;--cream:#fff9e9;--orange:#d97706;--sage:#e8f0e5}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--cream);color:#243329;line-height:1.55}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--cream);color:#243329;line-height:1.55}
 header,footer{background:var(--green);color:white;padding:16px 5%}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font-size:22px;font-weight:800}nav{display:flex;gap:12px;flex-wrap:wrap}nav a,footer a{color:white;text-decoration:none}
+.brand{font-size:22px;font-weight:800}
+nav{display:flex;gap:12px;flex-wrap:wrap}
+nav a,footer a{color:white;text-decoration:none}
 nav a:hover,footer a:hover{text-decoration:underline}
 main{max-width:1050px;margin:auto;padding:22px 16px}
 .hero{background:linear-gradient(120deg,#fff0bd,#dcefdc);padding:38px 22px;border-radius:18px;text-align:center}
 h1{color:var(--deep);font-size:clamp(28px,6vw,42px);margin:0 0 10px}
-h2{color:var(--green);margin-top:0}.section{background:white;padding:22px;margin:20px 0;border-radius:15px;box-shadow:0 3px 14px #183b2510}
+h2{color:var(--green);margin-top:0}
+.section{background:white;padding:22px;margin:20px 0;border-radius:15px;box-shadow:0 3px 14px #183b2510}
 button,.btn{border:0;border-radius:9px;padding:11px 17px;background:var(--green);color:white;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;margin:5px}
-button.secondary,.btn.secondary{background:var(--orange)}button.light{background:#e7eee8;color:var(--deep)}
+button.secondary,.btn.secondary{background:var(--orange)}
+button.light{background:#e7eee8;color:var(--deep)}
+button:disabled{opacity:.6;cursor:not-allowed}
 input{width:100%;padding:12px;border:1px solid #cbd5cc;border-radius:8px;margin:6px 0 13px;font-size:16px}
-label{font-weight:600}.muted{color:#65746a;font-size:14px}.hidden{display:none!important}
+label{font-weight:600}
+.muted{color:#65746a;font-size:14px}
+.hidden{display:none!important}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
-.tile{background:#f5f8f3;padding:16px;border-radius:12px}.tile strong{display:block;color:var(--green);font-size:20px}
+.tile{background:#f5f8f3;padding:16px;border-radius:12px}
+.tile strong{display:block;color:var(--green);font-size:20px}
 .notice{background:#fff4d9;border-left:4px solid var(--orange);padding:12px;border-radius:8px}
 .prayers{background:var(--sage)}
 #message{padding:10px;border-radius:8px;margin:10px 0;display:none}
-#message.error{display:block;background:#ffe7e7;color:#8c2020}#message.ok{display:block;background:#e5f5e8;color:#14552c}
-footer{margin-top:30px}footer .grid{gap:22px}footer h3{margin-bottom:5px}
+#message.error{display:block;background:#ffe7e7;color:#8c2020}
+#message.ok{display:block;background:#e5f5e8;color:#14552c}
+footer{margin-top:30px}
+footer .grid{gap:22px}
+footer h3{margin-bottom:5px}
 @media(max-width:600px){header{display:block}nav{margin-top:12px}nav a{font-size:14px}}
 .dashboard-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:18px 0}
 .dashboard-nav button{margin:0;min-height:66px;text-align:left;background:#f5f8f3;color:#073b28;border:1px solid #dce7dd}
@@ -33,7 +45,7 @@ footer{margin-top:30px}footer .grid{gap:22px}footer h3{margin-bottom:5px}
 .dashboard-nav button span{display:block;font-size:12px;font-weight:400;opacity:.85;margin-top:3px}
 .dashboard-view{background:#fff;padding:18px;border:1px solid #e3eae4;border-radius:12px;margin:14px 0}
 .dashboard-view h3{margin-top:0;color:#075c38}
-.dashboard-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.dashboard-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
 .dashboard-actions button{margin:0}
 .dashboard-empty{background:#f5f8f3;border:1px dashed #b8c9bb;padding:22px 14px;border-radius:10px;text-align:center;color:#526457}
 .dashboard-empty strong{display:block;color:#075c38;font-size:17px;margin-bottom:4px}
@@ -47,90 +59,195 @@ footer{margin-top:30px}footer .grid{gap:22px}footer h3{margin-bottom:5px}
 .small-note{font-size:13px;color:#66736a}
 .phone-row{display:grid;grid-template-columns:minmax(145px,45%) 1fr;gap:7px}
 .phone-row select,.country-select{width:100%;padding:12px;border:1px solid #cbd5cc;border-radius:8px;background:white;font-size:15px;margin:6px 0 13px;color:#243329}
-.phone-row input{min-width:0}.dashboard-actions{align-items:center}
-@media(max-width:600px){.dashboard-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-view{padding:14px}}
+.phone-row input{min-width:0}
+.member-card{background:#f5f8f3;border:1px solid #e0e9e1;border-radius:12px;padding:15px;display:flex;gap:13px;align-items:flex-start;min-width:0}
+.member-card img,.member-avatar{width:68px;height:68px;flex:0 0 68px;border-radius:50%;object-fit:cover;background:#e8f0e5;border:2px solid #dce7dd}
+.member-avatar{display:flex;align-items:center;justify-content:center;font-size:27px}
+.member-card h4{margin:0 0 5px;color:var(--green);overflow-wrap:anywhere}
+.member-card p{margin:0 0 8px;overflow-wrap:anywhere;white-space:pre-wrap}
+.member-card button{margin:3px 0 0;padding:8px 12px}
+.member-detail{text-align:center}
+.member-detail .profile-photo,.member-detail .profile-photo-placeholder{width:125px;height:125px;margin:8px auto 15px}
+.member-detail .bio-box{background:#f5f8f3;border-radius:10px;padding:15px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:600px){.dashboard-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-view{padding:14px}.member-card{padding:12px}}
 </style>
 </head>
 <body>
 <header>
   <div class="brand">MD Ebrahim Global</div>
   <nav>
-    <a href="#home">Home</a><a href="#products">Products</a><a href="#courses">Courses</a>
-    <a href="#prayer">Prayer Times</a><a href="#account">Account</a><a href="#contact">Contact</a>
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#courses">Courses</a>
+    <a href="#prayer">Prayer Times</a>
+    <a href="#account">Account</a>
+    <a href="#contact">Contact</a>
   </nav>
 </header>
+
 <main>
 <section id="home" class="hero">
   <h1>Welcome to MD Ebrahim Global</h1>
   <p>Discover quality products, learn valuable skills and explore new opportunities with us.</p>
-  <a class="btn" href="#products">Products</a><a class="btn secondary" href="#courses">Courses</a>
+  <a class="btn" href="#products">Products</a>
+  <a class="btn secondary" href="#courses">Courses</a>
 </section>
-<section id="products" class="section"><h2>Products</h2><div class="tile">Products will be added soon.</div></section>
-<section id="courses" class="section"><h2>Courses</h2><div class="tile">Learning courses will be added soon.</div></section>
+
+<section id="products" class="section">
+  <h2>Products</h2>
+  <div class="tile">Products will be added soon.</div>
+</section>
+
+<section id="courses" class="section">
+  <h2>Courses</h2>
+  <div class="tile">Learning courses will be added soon.</div>
+</section>
+
 <section id="prayer" class="section prayers">
   <h2>নামাজের সময়</h2>
   <div class="grid">
-    <div class="tile">ফজর<strong>--:--</strong></div><div class="tile">সূর্যোদয়<strong>--:--</strong></div>
-    <div class="tile">যোহর<strong>--:--</strong></div><div class="tile">আসর<strong>--:--</strong></div>
-    <div class="tile">মাগরিব<strong>--:--</strong></div><div class="tile">এশা<strong>--:--</strong></div>
-  </div><p class="muted">Prayer time information will be connected later.</p>
+    <div class="tile">ফজর<strong>--:--</strong></div>
+    <div class="tile">সূর্যোদয়<strong>--:--</strong></div>
+    <div class="tile">যোহর<strong>--:--</strong></div>
+    <div class="tile">আসর<strong>--:--</strong></div>
+    <div class="tile">মাগরিব<strong>--:--</strong></div>
+    <div class="tile">এশা<strong>--:--</strong></div>
+  </div>
+  <p class="muted">Prayer time information will be connected later.</p>
 </section>
+
 <section id="account" class="section">
-  <h2>Account</h2><div id="message"></div>
+  <h2>Account</h2>
+  <div id="message"></div>
+
   <div id="authBox">
     <h3 id="formTitle">Login to Your Account</h3>
     <form id="authForm">
-      <div id="nameWrap" class="hidden"><label for="fullName">Full Name</label><input id="fullName" autocomplete="name"></div>
-      <label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
-      <div id="phoneWrap" class="hidden"><label for="whatsappNumber">WhatsApp Number</label><div class="phone-row">
-        <select id="phoneCountry" aria-label="Country code">
-          <option value="+880">🇧🇩 Bangladesh (+880)</option><option value="+60">🇲🇾 Malaysia (+60)</option><option value="+966">🇸🇦 Saudi Arabia (+966)</option><option value="+971">🇦🇪 UAE (+971)</option><option value="+91">🇮🇳 India (+91)</option><option value="+92">🇵🇰 Pakistan (+92)</option><option value="+1">🇺🇸 USA/Canada (+1)</option><option value="+44">🇬🇧 United Kingdom (+44)</option><option value="+61">🇦🇺 Australia (+61)</option><option value="+65">🇸🇬 Singapore (+65)</option><option value="+49">🇩🇪 Germany (+49)</option><option value="+33">🇫🇷 France (+33)</option><option value="+90">🇹🇷 Türkiye (+90)</option><option value="+ other">🌐 Other country</option>
-        </select><input id="whatsappNumber" type="tel" placeholder="019XXXXXXXX" autocomplete="tel-national" inputmode="tel">
-      </div><p class="small-note">Bangladesh: 019XXXXXXXX বা 19XXXXXXXX — দুটোই গ্রহণযোগ্য। দেশের কোড আলাদাভাবে যোগ হবে।</p></div>
+      <div id="nameWrap" class="hidden">
+        <label for="fullName">Full Name</label>
+        <input id="fullName" autocomplete="name">
+      </div>
+
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" required>
+
+      <div id="phoneWrap" class="hidden">
+        <label for="whatsappNumber">WhatsApp Number</label>
+        <div class="phone-row">
+          <select id="phoneCountry" aria-label="Country code">
+            <option value="+880">🇧🇩 Bangladesh (+880)</option>
+            <option value="+60">🇲🇾 Malaysia (+60)</option>
+            <option value="+966">🇸🇦 Saudi Arabia (+966)</option>
+            <option value="+971">🇦🇪 UAE (+971)</option>
+            <option value="+91">🇮🇳 India (+91)</option>
+            <option value="+92">🇵🇰 Pakistan (+92)</option>
+            <option value="+1">🇺🇸 USA/Canada (+1)</option>
+            <option value="+44">🇬🇧 United Kingdom (+44)</option>
+            <option value="+61">🇦🇺 Australia (+61)</option>
+            <option value="+65">🇸🇬 Singapore (+65)</option>
+            <option value="+49">🇩🇪 Germany (+49)</option>
+            <option value="+33">🇫🇷 France (+33)</option>
+            <option value="+90">🇹🇷 Türkiye (+90)</option>
+            <option value="+ other">🌐 Other country</option>
+          </select>
+          <input id="whatsappNumber" type="tel" placeholder="019XXXXXXXX" autocomplete="tel-national" inputmode="tel">
+        </div>
+        <p class="small-note">Bangladesh: 019XXXXXXXX বা 19XXXXXXXX — দুটোই গ্রহণযোগ্য। দেশের কোড আলাদাভাবে যোগ হবে।</p>
+      </div>
+
       <label for="password">Password</label>
-      <div style="display:flex;gap:6px"><input id="password" type="password" minlength="6" autocomplete="current-password" required><button type="button" class="light" id="togglePassword">Show</button></div>
+      <div style="display:flex;gap:6px">
+        <input id="password" type="password" minlength="6" autocomplete="current-password" required>
+        <button type="button" class="light" id="togglePassword">Show</button>
+      </div>
+
       <button id="submitBtn" type="submit">Login</button>
     </form>
+
     <button id="googleBtn" class="secondary" type="button">Continue with Google</button>
-    <p><span id="switchText">Don't have an account?</span> <button id="switchBtn" class="light" type="button">Register</button></p>
+    <p><span id="switchText">Don't have an account?</span>
+      <button id="switchBtn" class="light" type="button">Register</button>
+    </p>
     <button id="forgotPasswordBtn" class="light" type="button">Forgot Password?</button>
     <p class="muted">Use your own account. Never share your password or verification code.</p>
   </div>
+
   <div id="dashboard" class="hidden">
     <h3>Welcome, <span id="displayName">Member</span>!</h3>
-    <p><b>Email:</b> <span id="displayEmail"></span></p><p><b>WhatsApp:</b> <span id="displayPhone">Not added</span></p>
+    <p><b>Email:</b> <span id="displayEmail"></span></p>
+    <p><b>WhatsApp:</b> <span id="displayPhone">Not added</span></p>
     <p><b>Email status:</b> <span id="emailStatus"></span></p>
-    <div class="dashboard-actions"><button id="changePasswordBtn" type="button" class="light">Change / Reset Password</button><button type="button" class="light" onclick="location.hash='home'">Go to Website Home</button></div>
+
+    <div class="dashboard-actions">
+      <button id="changePasswordBtn" type="button" class="light">Change / Reset Password</button>
+      <button type="button" class="light" onclick="location.hash='home'">Go to Website Home</button>
+    </div>
+
     <div class="dashboard-nav" aria-label="Dashboard navigation">
       <button type="button" data-view="overview" class="active">Dashboard Home<span>Account overview</span></button>
       <button type="button" data-view="courses">My Courses<span>Learning access</span></button>
       <button type="button" data-view="referrals">My Referrals<span>Referral activity</span></button>
       <button type="button" data-view="earnings">My Earnings<span>Commission summary</span></button>
       <button type="button" data-view="profile">My Profile<span>Personal details</span></button>
+      <button type="button" data-view="members">Members<span>View member profiles</span></button>
       <button type="button" data-view="wallet">My Wallet<span>BDT / MYR preview</span></button>
       <button type="button" data-view="history">Transaction History<span>Account records</span></button>
     </div>
-    <div id="dashboardContent"><div class="dashboard-view"><h3>Account Overview</h3><p class="small-note">Choose an option above to view its details.</p></div></div>
+
+    <div id="dashboardContent">
+      <div class="dashboard-view">
+        <h3>Account Overview</h3>
+        <p class="small-note">Choose an option above to view its details.</p>
+      </div>
+    </div>
+
     <div id="adminPanel" class="hidden section">
-      <h2>Admin Panel — Preview</h2><div class="grid">
-        <div class="tile">Products<strong>Manage later</strong></div><div class="tile">Courses<strong>Manage later</strong></div><div class="tile">Orders<strong>Review later</strong></div><div class="tile">Website Settings<strong>Configure later</strong></div>
+      <h2>Admin Panel — Preview</h2>
+      <div class="grid">
+        <div class="tile">Products<strong>Manage later</strong></div>
+        <div class="tile">Courses<strong>Manage later</strong></div>
+        <div class="tile">Orders<strong>Review later</strong></div>
+        <div class="tile">Website Settings<strong>Configure later</strong></div>
       </div>
       <p class="notice">This is currently a preview. Real member management, account suspension/ban, admin-created accounts and member messaging require secure backend setup. No paid service has been enabled.</p>
     </div>
+
     <button id="logoutBtn" class="secondary" type="button">Logout</button>
   </div>
+
   <p class="notice">Wallet balances, payments, commissions and withdrawals are visual previews only. No real funds or confirmed earnings are recorded.</p>
 </section>
 </main>
-<footer id="contact"><div class="grid">
-  <div><h3>Customer Support</h3><p>WhatsApp: +880 1907022539</p><a href="https://wa.me/8801907022539" target="_blank" rel="noopener">Chat with Support</a></div>
-  <div><h3>Website Developer</h3><p>MD Ebrahim 🇧🇩 🇲🇾</p><p>Interested in web development and online business.</p><p>WhatsApp: +60 11-2764 0732</p><a href="https://wa.me/601127640732" target="_blank" rel="noopener">Contact Developer on WhatsApp</a><p><a href="https://t.me/MDEbrahimDeveloper" target="_blank" rel="noopener">Telegram: @MDEbrahimDeveloper</a></p></div>
-</div><p class="muted" style="color:#e4eee7">© 2026 MD Ebrahim Global</p></footer>
+
+<footer id="contact">
+  <div class="grid">
+    <div>
+      <h3>Customer Support</h3>
+      <p>WhatsApp: +880 1907022539</p>
+      <a href="https://wa.me/8801907022539" target="_blank" rel="noopener">Chat with Support</a>
+    </div>
+    <div>
+      <h3>Website Developer</h3>
+      <p>MD Ebrahim 🇧🇩 🇲🇾</p>
+      <p>Interested in web development and online business.</p>
+      <p>WhatsApp: +60 11-2764 0732</p>
+      <a href="https://wa.me/601127640732" target="_blank" rel="noopener">Contact Developer on WhatsApp</a>
+      <p><a href="https://t.me/MDEbrahimDeveloper" target="_blank" rel="noopener">Telegram: @MDEbrahimDeveloper</a></p>
+    </div>
+  </div>
+  <p class="muted" style="color:#e4eee7">© 2026 MD Ebrahim Global</p>
+</footer>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider, createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup, onAuthStateChanged, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import {
+  getAuth, GoogleAuthProvider, createUserWithEmailAndPassword,
+  signInWithEmailAndPassword, signInWithPopup, onAuthStateChanged,
+  signOut, sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {
+  getFirestore, doc, getDoc, setDoc, updateDoc, collection, getDocs
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey:"AIzaSyCL6FJDRdkXtveucz4zEEFIN2idGCt8IZ4",
@@ -140,13 +257,25 @@ const firebaseConfig = {
   messagingSenderId:"260278899900",
   appId:"1:260278899900:web:5930716cbe6cd434ec6cb9"
 };
+
 const ADMIN_UID = "G6elz0gAzvbqOpcH8JECMxacnl83";
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const googleProvider = new GoogleAuthProvider();
 const $ = id => document.getElementById(id);
-const PHONE_COUNTRIES = ["+880","+60","+966","+971","+91","+92","+1","+44","+61","+65","+49","+33","+90"];
+
+const PHONE_COUNTRIES = [
+  "+880","+60","+966","+971","+91","+92","+1","+44",
+  "+61","+65","+49","+33","+90"
+];
+
+let isRegister = false;
+let authBusy = false;
+let currentProfile = null;
+let currentUser = null;
+let selectedMember = null;
+let pendingPhoto = "";
 
 function normalizePhone(countryCode, raw) {
   let digits = String(raw || "").replace(/\D/g, "");
@@ -156,23 +285,35 @@ function normalizePhone(countryCode, raw) {
   if (digits.startsWith("0")) digits = digits.slice(1);
   return "+" + cc + digits;
 }
+
 function phoneNational(full) {
   const value = String(full || "");
   const code = PHONE_COUNTRIES.find(c => value.startsWith(c));
   if (!code) return value.replace(/^\+/, "");
   return value.slice(code.length).replace(/^0+/, "");
 }
+
 function detectCountry(full) {
   return PHONE_COUNTRIES.find(c => String(full || "").startsWith(c)) || "+880";
 }
+
 function escapeHtml(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
-}
-function isSafeProfilePhoto(value) {
-  return typeof value === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(value) && value.length <= 450000;
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[char]));
 }
 
-/* Missing function fixed: resize/compress the chosen photo before Firestore save. */
+function isSafeProfilePhoto(value) {
+  return typeof value === "string" &&
+    (
+      value === "" ||
+      (
+        /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(value) &&
+        value.length <= 450000
+      )
+    );
+}
+
 async function compressProfilePhoto(file) {
   if (!file || !file.type || !file.type.startsWith("image/")) {
     throw new Error("Please choose a valid image.");
@@ -180,11 +321,13 @@ async function compressProfilePhoto(file) {
   if (file.size > 15 * 1024 * 1024) {
     throw new Error("Please choose an image smaller than 15 MB.");
   }
+
   const objectUrl = URL.createObjectURL(file);
   try {
     const img = new Image();
     img.decoding = "async";
     img.src = objectUrl;
+
     await new Promise((resolve, reject) => {
       img.onload = resolve;
       img.onerror = () => reject(new Error("Image could not be opened."));
@@ -203,36 +346,36 @@ async function compressProfilePhoto(file) {
       canvas.height = height;
       const ctx = canvas.getContext("2d");
       if (!ctx) throw new Error("Image processing is not available.");
+
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, width, height);
       ctx.drawImage(img, 0, 0, width, height);
 
-      for (const quality of [0.82, 0.72, 0.62, 0.52, 0.42]) {
+      for (const quality of [0.82,0.72,0.62,0.52,0.42]) {
         const dataUrl = canvas.toDataURL("image/jpeg", quality);
         if (dataUrl.length <= 400000) return dataUrl;
       }
+
       width = Math.max(160, Math.round(width * 0.78));
       height = Math.max(160, Math.round(height * 0.78));
     }
+
     throw new Error("This photo could not be reduced enough. Please choose another photo.");
   } finally {
     URL.revokeObjectURL(objectUrl);
   }
 }
 
-let isRegister = false;
-let authBusy = false;
-let currentProfile = null;
-let currentUser = null;
-
 function showMessage(message, error=false) {
   $("message").textContent = message;
   $("message").className = error ? "error" : "ok";
 }
+
 function clearMessage() {
   $("message").textContent = "";
   $("message").className = "";
 }
+
 function setRegisterMode(enabled) {
   isRegister = enabled;
   $("nameWrap").classList.toggle("hidden", !enabled);
@@ -246,10 +389,17 @@ function setRegisterMode(enabled) {
   $("password").autocomplete = enabled ? "new-password" : "current-password";
   clearMessage();
 }
+
+/*
+  Private user document:
+  users/{uid} contains name, email and WhatsApp only.
+  Bio and profile photo are stored separately in publicProfiles/{uid}.
+*/
 async function saveUserProfile(user, extra={}) {
   const userRef = doc(db, "users", user.uid);
   const snap = await getDoc(userRef);
   const old = snap.exists() ? snap.data() : {};
+
   const profile = {
     name: extra.name || old.name || user.displayName || "Member",
     email: user.email || old.email || "",
@@ -257,187 +407,541 @@ async function saveUserProfile(user, extra={}) {
     bio: typeof old.bio === "string" ? old.bio : "",
     profilePhoto: isSafeProfilePhoto(old.profilePhoto) ? old.profilePhoto : ""
   };
-  await setDoc(userRef, profile, { merge: true });
+
+  const privateData = {
+    name: profile.name,
+    email: profile.email,
+    whatsappNumber: profile.whatsappNumber
+  };
+
+  await setDoc(userRef, privateData, { merge: true });
   return profile;
 }
+
+/* Publish only the three approved public profile fields. */
+async function syncPublicProfile(user, profile) {
+  const publicData = {
+    name: String(profile.name || "Member").slice(0,80),
+    bio: String(profile.bio || "").slice(0,500),
+    profilePhoto: isSafeProfilePhoto(profile.profilePhoto) ? profile.profilePhoto : ""
+  };
+
+  await setDoc(doc(db,"publicProfiles",user.uid),publicData);
+  return publicData;
+}
+
+function emptyView(title, detail) {
+  return `<div class="dashboard-view">
+    <h3>${escapeHtml(title)}</h3>
+    <div class="dashboard-empty"><strong>No data yet</strong>${escapeHtml(detail)}</div>
+    <div class="dashboard-actions"><button type="button" class="light" data-view="overview">Back to Dashboard</button></div>
+  </div>`;
+}
+
 function openDashboardView(view) {
   if (!currentUser || !currentProfile) return;
-  document.querySelectorAll("[data-view]").forEach(button => {
-    button.classList.toggle("active", button.dataset.view === view && button.closest(".dashboard-nav") !== null);
+
+  document.querySelectorAll(".dashboard-nav [data-view]").forEach(button => {
+    button.classList.toggle("active", button.dataset.view === view);
   });
+
   const content = $("dashboardContent");
-  const empty = (title, detail) => `<div class="dashboard-view"><h3>${title}</h3><div class="dashboard-empty"><strong>No data yet</strong>${detail}</div><div class="dashboard-actions"><button type="button" class="light" data-view="overview">Back to Dashboard</button></div></div>`;
 
   if (view === "overview") {
-    content.innerHTML = `<div class="dashboard-view"><h3>Account Overview</h3><div class="grid">
-      <button type="button" class="tile" data-view="courses">My Courses<strong>0</strong></button>
-      <button type="button" class="tile" data-view="referrals">My Referrals<strong>0</strong></button>
-      <button type="button" class="tile" data-view="earnings">My Earnings<strong>৳0.00</strong></button>
-      <button type="button" class="tile" data-view="profile">My Profile<strong>Active</strong></button>
-      <button type="button" class="tile" data-view="wallet">My Wallet<strong>Preview</strong></button>
-      <button type="button" class="tile" data-view="history">Transaction History<strong>View records</strong></button>
-    </div><p class="small-note">Choose an option above to view its details.</p></div>`;
+    content.innerHTML = `<div class="dashboard-view">
+      <h3>Account Overview</h3>
+      <div class="grid">
+        <button type="button" class="tile" data-view="courses">My Courses<strong>0</strong></button>
+        <button type="button" class="tile" data-view="referrals">My Referrals<strong>0</strong></button>
+        <button type="button" class="tile" data-view="earnings">My Earnings<strong>৳0.00</strong></button>
+        <button type="button" class="tile" data-view="profile">My Profile<strong>Active</strong></button>
+        <button type="button" class="tile" data-view="members">Members<strong>View Profiles</strong></button>
+        <button type="button" class="tile" data-view="wallet">My Wallet<strong>Preview</strong></button>
+        <button type="button" class="tile" data-view="history">Transaction History<strong>View records</strong></button>
+      </div>
+      <p class="small-note">Choose an option above to view its details.</p>
+    </div>`;
   } else if (view === "courses") {
-    content.innerHTML = empty("My Courses", "Your purchased or enrolled courses will appear here after course enrollment is connected.");
+    content.innerHTML = emptyView("My Courses","Your purchased or enrolled courses will appear here after course enrollment is connected.");
   } else if (view === "referrals") {
-    content.innerHTML = `<div class="dashboard-view"><h3>My Referrals</h3><div class="dashboard-empty"><strong>No referral activity yet</strong>Referral tracking and verified referral records have not been connected yet.</div><p class="small-note">A referral link shown before secure tracking is connected would not reliably record referrals or commissions, so no active link is being issued here.</p><div class="dashboard-actions"><button type="button" class="light" data-view="overview">Back to Dashboard</button></div></div>`;
+    content.innerHTML = `<div class="dashboard-view">
+      <h3>My Referrals</h3>
+      <div class="dashboard-empty"><strong>No referral activity yet</strong>Referral tracking and verified referral records have not been connected yet.</div>
+      <p class="small-note">A referral link shown before secure tracking is connected would not reliably record referrals or commissions, so no active link is being issued here.</p>
+      <div class="dashboard-actions"><button type="button" class="light" data-view="overview">Back to Dashboard</button></div>
+    </div>`;
   } else if (view === "earnings") {
-    content.innerHTML = empty("My Earnings", "Verified commissions and earning records will appear here when the secure referral and payment systems are connected.");
+    content.innerHTML = emptyView("My Earnings","Verified commissions and earning records will appear here when the secure referral and payment systems are connected.");
   } else if (view === "wallet") {
-    content.innerHTML = `<div class="dashboard-view"><h3>My Main Wallet — Preview Only</h3><div class="grid"><div class="tile">Bangladesh Wallet (BDT)<strong>৳0.00</strong><small>Available: ৳0.00 · Pending: ৳0.00</small></div><div class="tile">Malaysia Wallet (MYR)<strong>RM0.00</strong><small>Available: RM0.00 · Pending: RM0.00</small></div></div><p class="small-note">These are display previews only. No real balance, payment, commission, or withdrawal is being processed.</p><div class="dashboard-actions"><button type="button" class="light" data-view="overview">Back to Dashboard</button></div></div>`;
+    content.innerHTML = `<div class="dashboard-view">
+      <h3>My Main Wallet — Preview Only</h3>
+      <div class="grid">
+        <div class="tile">Bangladesh Wallet (BDT)<strong>৳0.00</strong><small>Available: ৳0.00 · Pending: ৳0.00</small></div>
+        <div class="tile">Malaysia Wallet (MYR)<strong>RM0.00</strong><small>Available: RM0.00 · Pending: RM0.00</small></div>
+      </div>
+      <p class="small-note">These are display previews only. No real balance, payment, commission, or withdrawal is being processed.</p>
+      <div class="dashboard-actions"><button type="button" class="light" data-view="overview">Back to Dashboard</button></div>
+    </div>`;
   } else if (view === "history") {
-    content.innerHTML = empty("Transaction History", "There are no transaction records to show. Verified records will appear here when payment services are connected.");
+    content.innerHTML = emptyView("Transaction History","There are no transaction records to show. Verified records will appear here when payment services are connected.");
+  } else if (view === "members") {
+    loadMembers();
   } else if (view === "profile") {
-    const photo = isSafeProfilePhoto(currentProfile.profilePhoto) ? currentProfile.profilePhoto : "";
-    content.innerHTML = `<div class="dashboard-view"><h3>My Profile</h3><form id="profileForm">
-      <label>Profile Picture</label><div class="profile-photo-wrap">
-        <img id="profilePhotoPreview" class="profile-photo" src="${photo}" alt="Profile picture" style="${photo ? "" : "display:none"}">
-        <div id="profilePhotoFallback" class="profile-photo profile-photo-placeholder" style="${photo ? "display:none" : ""}">👤</div>
-        <div><input id="profilePhotoFile" type="file" accept="image/*" aria-label="Choose profile picture"><p class="small-note">Choose a photo from your device. It will be resized before saving.</p><button type="button" id="removeProfilePhoto" class="light">Remove Photo</button></div>
-      </div>
-      <div class="profile-grid">
-        <div><label for="profileName">Full Name</label><input id="profileName" value="${escapeHtml(currentProfile.name || "")}" required maxlength="80"></div>
-        <div><label for="profileCountry">WhatsApp Country</label><select id="profileCountry" class="country-select"><option value="+880">🇧🇩 Bangladesh (+880)</option><option value="+60">🇲🇾 Malaysia (+60)</option><option value="+966">🇸🇦 Saudi Arabia (+966)</option><option value="+971">🇦🇪 UAE (+971)</option><option value="+91">🇮🇳 India (+91)</option><option value="+92">🇵🇰 Pakistan (+92)</option><option value="+1">🇺🇸 USA/Canada (+1)</option><option value="+44">🇬🇧 United Kingdom (+44)</option><option value="+61">🇦🇺 Australia (+61)</option><option value="+65">🇸🇬 Singapore (+65)</option><option value="+49">🇩🇪 Germany (+49)</option><option value="+33">🇫🇷 France (+33)</option><option value="+90">🇹🇷 Türkiye (+90)</option></select><label for="profilePhone">WhatsApp Number</label><input id="profilePhone" type="tel" value="${escapeHtml(phoneNational(currentProfile.whatsappNumber || ""))}" placeholder="019XXXXXXXX" maxlength="25" inputmode="tel"></div>
-        <div><label for="profileEmail">Email (cannot be changed here)</label><input id="profileEmail" class="readonly-field" value="${escapeHtml(currentUser.email || "")}" readonly></div>
-      </div>
-      <label for="profileBio">About Me / Bio</label><textarea id="profileBio" class="profile-bio" maxlength="500" placeholder="Write a short introduction about yourself (maximum 500 characters)...">${escapeHtml(currentProfile.bio || "")}</textarea>
-      <p class="small-note"><span id="bioCount">${String(currentProfile.bio || "").length}</span>/500 characters. You can edit or clear your Bio anytime.</p>
-      <p class="small-note">Email cannot be changed here. Password reset link will be sent to your registered email.</p>
-      <button type="submit">Save Profile</button><button type="button" class="light" data-view="overview">Back to Dashboard</button>
-    </form></div>`;
-    $("profileCountry").value = detectCountry(currentProfile.whatsappNumber || "");
-    $("profileBio").addEventListener("input", () => { $("bioCount").textContent = String($("profileBio").value.length); });
-    let pendingProfilePhoto = photo;
-    $("profilePhotoFile").addEventListener("change", async event => {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      if (!file.type.startsWith("image/")) { showMessage("Please choose an image file.", true); event.target.value = ""; return; }
-      try {
-        showMessage("Preparing your photo. Please wait...");
-        pendingProfilePhoto = await compressProfilePhoto(file);
-        $("profilePhotoPreview").src = pendingProfilePhoto;
-        $("profilePhotoPreview").style.display = "block";
-        $("profilePhotoFallback").style.display = "none";
-        showMessage("Photo selected. Now press Save Profile to save it.");
-      } catch (error) {
-        console.error(error);
-        showMessage(error.message || "Could not prepare this image. Please choose another photo.", true);
-        event.target.value = "";
-      }
-    });
-    $("removeProfilePhoto").addEventListener("click", () => {
-      pendingProfilePhoto = "";
-      $("profilePhotoFile").value = "";
-      $("profilePhotoPreview").removeAttribute("src");
-      $("profilePhotoPreview").style.display = "none";
-      $("profilePhotoFallback").style.display = "flex";
-      showMessage("Photo will be removed when you press Save Profile.");
-    });
-    $("profileForm").addEventListener("submit", event => saveProfileChanges(event, () => pendingProfilePhoto));
+    renderOwnProfile();
   }
 }
-async function sendResetLink(email) {
-  const address = String(email || "").trim();
-  if (!address) { showMessage("Enter your registered email address first.", true); return; }
-  try { await sendPasswordResetEmail(auth, address); showMessage("Password reset link sent. Please check your email inbox and spam folder."); }
-  catch (error) { console.error(error); showMessage(error.code === "auth/user-not-found" ? "No account was found for this email." : (error.message || "Could not send password reset email."), true); }
+
+function renderOwnProfile() {
+  const photo = isSafeProfilePhoto(currentProfile.profilePhoto) ? currentProfile.profilePhoto : "";
+
+  $("dashboardContent").innerHTML = `<div class="dashboard-view">
+    <h3>My Profile</h3>
+    <form id="profileForm">
+      <label>Profile Picture</label>
+      <div class="profile-photo-wrap">
+        <img id="profilePhotoPreview" class="profile-photo" src="${photo}" alt="Profile picture" style="${photo ? "" : "display:none"}">
+        <div id="profilePhotoFallback" class="profile-photo profile-photo-placeholder" style="${photo ? "display:none" : ""}">👤</div>
+        <div>
+          <input id="profilePhotoFile" type="file" accept="image/*" aria-label="Choose profile picture">
+          <p class="small-note">Choose a photo from your device. It will be resized before saving.</p>
+          <button type="button" id="removeProfilePhoto" class="light">Remove Photo</button>
+        </div>
+      </div>
+
+      <div class="profile-grid">
+        <div>
+          <label for="profileName">Full Name</label>
+          <input id="profileName" value="${escapeHtml(currentProfile.name || "")}" required maxlength="80">
+        </div>
+        <div>
+          <label for="profileCountry">WhatsApp Country</label>
+          <select id="profileCountry" class="country-select">
+            <option value="+880">🇧🇩 Bangladesh (+880)</option>
+            <option value="+60">🇲🇾 Malaysia (+60)</option>
+            <option value="+966">🇸🇦 Saudi Arabia (+966)</option>
+            <option value="+971">🇦🇪 UAE (+971)</option>
+            <option value="+91">🇮🇳 India (+91)</option>
+            <option value="+92">🇵🇰 Pakistan (+92)</option>
+            <option value="+1">🇺🇸 USA/Canada (+1)</option>
+            <option value="+44">🇬🇧 United Kingdom (+44)</option>
+            <option value="+61">🇦🇺 Australia (+61)</option>
+            <option value="+65">🇸🇬 Singapore (+65)</option>
+            <option value="+49">🇩🇪 Germany (+49)</option>
+            <option value="+33">🇫🇷 France (+33)</option>
+            <option value="+90">🇹🇷 Türkiye (+90)</option>
+          </select>
+          <label for="profilePhone">WhatsApp Number</label>
+          <input id="profilePhone" type="tel" value="${escapeHtml(phoneNational(currentProfile.whatsappNumber || ""))}" placeholder="019XXXXXXXX" maxlength="25" inputmode="tel">
+        </div>
+        <div>
+          <label for="profileEmail">Email (cannot be changed here)</label>
+          <input id="profileEmail" class="readonly-field" value="${escapeHtml(currentUser.email || "")}" readonly>
+        </div>
+      </div>
+
+      <label for="profileBio">About Me / Bio</label>
+      <textarea id="profileBio" class="profile-bio" maxlength="500" placeholder="Write a short introduction about yourself (maximum 500 characters)...">${escapeHtml(currentProfile.bio || "")}</textarea>
+      <p class="small-note"><span id="bioCount">${String(currentProfile.bio || "").length}</span>/500 characters. You can edit or clear your Bio anytime.</p>
+      <p class="small-note">Your name, profile photo and Bio are visible to signed-in members. Email and WhatsApp remain private.</p>
+      <p class="small-note">Email cannot be changed here. Password reset link will be sent to your registered email.</p>
+      <button type="submit">Save Profile</button>
+      <button type="button" class="light" data-view="overview">Back to Dashboard</button>
+    </form>
+  </div>`;
+
+  $("profileCountry").value = detectCountry(currentProfile.whatsappNumber || "");
+  pendingPhoto = photo;
+
+  $("profileBio").addEventListener("input", () => {
+    $("bioCount").textContent = String($("profileBio").value.length);
+  });
+
+  $("profilePhotoFile").addEventListener("change", async event => {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      showMessage("Please choose an image file.", true);
+      event.target.value = "";
+      return;
+    }
+
+    try {
+      showMessage("Preparing your photo. Please wait...");
+      pendingPhoto = await compressProfilePhoto(file);
+      $("profilePhotoPreview").src = pendingPhoto;
+      $("profilePhotoPreview").style.display = "block";
+      $("profilePhotoFallback").style.display = "none";
+      showMessage("Photo selected. Now press Save Profile to save it.");
+    } catch (error) {
+      console.error(error);
+      showMessage(error.message || "Could not prepare this image. Please choose another photo.", true);
+      event.target.value = "";
+    }
+  });
+
+  $("removeProfilePhoto").addEventListener("click", () => {
+    pendingPhoto = "";
+    $("profilePhotoFile").value = "";
+    $("profilePhotoPreview").removeAttribute("src");
+    $("profilePhotoPreview").style.display = "none";
+    $("profilePhotoFallback").style.display = "flex";
+    showMessage("Photo will be removed when you press Save Profile.");
+  });
+
+  $("profileForm").addEventListener("submit", saveProfileChanges);
 }
-async function saveProfileChanges(event, getPhoto=() => currentProfile.profilePhoto || "") {
+
+async function saveProfileChanges(event) {
   event.preventDefault();
+
   const name = $("profileName").value.trim();
-  const whatsappNumber = normalizePhone($("profileCountry").value, $("profilePhone").value.trim());
-  const bio = $("profileBio").value.trim().slice(0, 500);
-  const profilePhoto = getPhoto();
-  if (!name) { showMessage("Please enter your full name.", true); return; }
-  if (profilePhoto && !isSafeProfilePhoto(profilePhoto)) { showMessage("The selected photo is not in a supported format. Please choose it again.", true); return; }
+  const whatsappNumber = normalizePhone($("profileCountry").value,$("profilePhone").value.trim());
+  const bio = $("profileBio").value.trim().slice(0,500);
+  const profilePhoto = pendingPhoto;
+
+  if (!name) {
+    showMessage("Please enter your full name.", true);
+    return;
+  }
+
+  if (profilePhoto && !isSafeProfilePhoto(profilePhoto)) {
+    showMessage("The selected photo is not in a supported format. Please choose it again.", true);
+    return;
+  }
+
   const saveButton = $("profileForm").querySelector('button[type="submit"]');
   saveButton.disabled = true;
   saveButton.textContent = "Saving...";
+
   try {
-    await updateDoc(doc(db, "users", currentUser.uid), { name, whatsappNumber, bio, profilePhoto });
-    currentProfile = { ...currentProfile, name, whatsappNumber, bio, profilePhoto };
+    /* Private document receives only private account fields. */
+    await updateDoc(doc(db,"users",currentUser.uid),{
+      name,
+      whatsappNumber
+    });
+
+    const updatedProfile = {
+      ...currentProfile,
+      name,
+      whatsappNumber,
+      bio,
+      profilePhoto
+    };
+
+    /* Public document receives only name, bio and profile photo. */
+    await syncPublicProfile(currentUser,updatedProfile);
+
+    currentProfile = updatedProfile;
     $("displayName").textContent = name;
     $("displayPhone").textContent = whatsappNumber || "Not added";
+
     openDashboardView("profile");
     showMessage("Your profile has been updated successfully.");
   } catch (error) {
-    console.error("Profile save error:", error);
+    console.error("Profile save error:",error);
+
     const msg = error.code === "permission-denied"
-      ? "Firestore Rules blocked this save. Please check that profilePhoto is allowed in the users update rule."
+      ? "Firestore Rules blocked this save. Please check your Firestore Rules."
       : error.code === "resource-exhausted"
       ? "The photo is too large for Firestore. Please choose a smaller photo."
       : (error.message || "Profile could not be saved. Please try again.");
-    showMessage(msg, true);
+
+    showMessage(msg,true);
   } finally {
-    if (saveButton.isConnected) { saveButton.disabled = false; saveButton.textContent = "Save Profile"; }
+    if (saveButton.isConnected) {
+      saveButton.disabled = false;
+      saveButton.textContent = "Save Profile";
+    }
   }
 }
-function showDashboard(user, profile) {
-  currentUser = user; currentProfile = profile;
-  $("authBox").classList.add("hidden"); $("dashboard").classList.remove("hidden");
+
+async function loadMembers() {
+  const content = $("dashboardContent");
+
+  content.innerHTML = `<div class="dashboard-view">
+    <h3>Members</h3>
+    <p class="small-note">View public profiles shared by members. Only their name, profile picture and Bio are shown here.</p>
+    <p>Loading member profiles...</p>
+  </div>`;
+
+  try {
+    const snapshot = await getDocs(collection(db,"publicProfiles"));
+    const members = [];
+
+    snapshot.forEach(item => {
+      if (item.id === currentUser.uid) return;
+
+      const data = item.data() || {};
+      members.push({
+        uid:item.id,
+        name:typeof data.name === "string" ? data.name.slice(0,80) : "Member",
+        bio:typeof data.bio === "string" ? data.bio.slice(0,500) : "",
+        profilePhoto:isSafeProfilePhoto(data.profilePhoto) ? data.profilePhoto : ""
+      });
+    });
+
+    members.sort((a,b) => a.name.localeCompare(b.name));
+
+    if (!members.length) {
+      content.innerHTML = `<div class="dashboard-view">
+        <h3>Members</h3>
+        <div class="dashboard-empty"><strong>No other member profiles yet</strong>When other members create or update their profiles, they will appear here.</div>
+        <div class="dashboard-actions"><button type="button" class="light" data-view="overview">Back to Dashboard</button></div>
+      </div>`;
+      return;
+    }
+
+    content.innerHTML = `<div class="dashboard-view">
+      <h3>Members</h3>
+      <p class="small-note">${members.length} member profile(s). Only public profile information is displayed.</p>
+      <div class="grid" id="membersGrid"></div>
+      <div class="dashboard-actions"><button type="button" class="light" data-view="overview">Back to Dashboard</button></div>
+    </div>`;
+
+    const grid = $("membersGrid");
+
+    members.forEach(member => {
+      const card = document.createElement("div");
+      card.className = "member-card";
+
+      const avatar = member.profilePhoto
+        ? `<img src="${member.profilePhoto}" alt="Member profile photo">`
+        : `<div class="member-avatar">👤</div>`;
+
+      card.innerHTML = `${avatar}
+        <div style="min-width:0">
+          <h4>${escapeHtml(member.name)}</h4>
+          <p>${escapeHtml(member.bio || "No Bio added yet.")}</p>
+          <button type="button" data-member-uid="${escapeHtml(member.uid)}">View Profile</button>
+        </div>`;
+
+      grid.appendChild(card);
+    });
+  } catch (error) {
+    console.error("Member list error:",error);
+    content.innerHTML = `<div class="dashboard-view">
+      <h3>Members</h3>
+      <div class="notice">Could not load member profiles. Please check your internet connection and Firestore Rules, then try again.</div>
+      <div class="dashboard-actions">
+        <button type="button" class="light" data-view="members">Try Again</button>
+        <button type="button" class="light" data-view="overview">Back to Dashboard</button>
+      </div>
+    </div>`;
+  }
+}
+
+function showMemberDetails(uid) {
+  const content = $("dashboardContent");
+  const card = content.querySelector(`[data-member-uid="${CSS.escape(uid)}"]`);
+  if (!card) return;
+
+  const name = card.closest(".member-card").querySelector("h4").textContent;
+  const bio = card.closest(".member-card").querySelector("p").textContent;
+  const photo = card.closest(".member-card").querySelector("img")?.src || "";
+
+  content.innerHTML = `<div class="dashboard-view member-detail">
+    <h3>Member Profile</h3>
+    ${
+      photo
+        ? `<img class="profile-photo" src="${photo}" alt="Member profile photo">`
+        : `<div class="profile-photo profile-photo-placeholder">👤</div>`
+    }
+    <h2>${escapeHtml(name)}</h2>
+    <div class="bio-box">
+      <strong>About Me</strong>
+      <p>${escapeHtml(bio)}</p>
+    </div>
+    <p class="small-note">This is the member's public profile. Private account information is not displayed.</p>
+    <div class="dashboard-actions" style="justify-content:center">
+      <button type="button" class="light" data-view="members">Back to Members</button>
+    </div>
+  </div>`;
+}
+
+async function sendResetLink(email) {
+  const address = String(email || "").trim();
+
+  if (!address) {
+    showMessage("Enter your registered email address first.",true);
+    return;
+  }
+
+  try {
+    await sendPasswordResetEmail(auth,address);
+    showMessage("Password reset link sent. Please check your email inbox and spam folder.");
+  } catch (error) {
+    console.error(error);
+    showMessage(
+      error.code === "auth/user-not-found"
+        ? "No account was found for this email."
+        : (error.message || "Could not send password reset email."),
+      true
+    );
+  }
+}
+
+function showDashboard(user,profile) {
+  currentUser = user;
+  currentProfile = profile;
+
+  $("authBox").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
   $("displayName").textContent = profile.name || user.displayName || "Member";
   $("displayEmail").textContent = user.email || "";
   $("displayPhone").textContent = profile.whatsappNumber || "Not added";
   $("emailStatus").textContent = user.emailVerified ? "Email verified" : "Not verified";
-  $("adminPanel").classList.toggle("hidden", user.uid !== ADMIN_UID);
+  $("adminPanel").classList.toggle("hidden",user.uid !== ADMIN_UID);
+
   openDashboardView("overview");
 }
+
 function showLogin() {
-  currentUser = null; currentProfile = null;
-  $("dashboard").classList.add("hidden"); $("authBox").classList.remove("hidden"); $("adminPanel").classList.add("hidden");
+  currentUser = null;
+  currentProfile = null;
+  selectedMember = null;
+  $("dashboard").classList.add("hidden");
+  $("authBox").classList.remove("hidden");
+  $("adminPanel").classList.add("hidden");
 }
+
 async function handleUser(user) {
-  if (!user) { showLogin(); return; }
-  try { const profile = await saveUserProfile(user); showDashboard(user, profile); }
-  catch (error) { console.error(error); showMessage("Could not load your profile. Please check your Firestore Rules.", true); showLogin(); }
+  if (!user) {
+    showLogin();
+    return;
+  }
+
+  try {
+    const profile = await saveUserProfile(user);
+
+    /* Existing member profiles are copied to the separate public profile document. */
+    await syncPublicProfile(user,profile);
+
+    showDashboard(user,profile);
+  } catch (error) {
+    console.error(error);
+    showMessage("Could not load your profile. Please check your Firestore Rules.",true);
+    showLogin();
+  }
 }
-$("dashboardContent").addEventListener("click", event => {
+
+/* Dashboard view navigation */
+$("dashboardContent").addEventListener("click",event => {
+  const memberButton = event.target.closest("[data-member-uid]");
+  if (memberButton) {
+    showMemberDetails(memberButton.dataset.memberUid);
+    return;
+  }
+
   const button = event.target.closest("[data-view]");
   if (button) openDashboardView(button.dataset.view);
 });
-document.querySelector(".dashboard-nav").addEventListener("click", event => {
+
+document.querySelector(".dashboard-nav").addEventListener("click",event => {
   const button = event.target.closest("[data-view]");
   if (button) openDashboardView(button.dataset.view);
 });
-$("switchBtn").addEventListener("click", () => setRegisterMode(!isRegister));
-$("forgotPasswordBtn").addEventListener("click", () => sendResetLink($("email").value));
-$("changePasswordBtn").addEventListener("click", () => sendResetLink(currentUser?.email));
-$("togglePassword").addEventListener("click", () => {
-  const field = $("password"); field.type = field.type === "password" ? "text" : "password";
+
+$("switchBtn").addEventListener("click",() => setRegisterMode(!isRegister));
+
+$("forgotPasswordBtn").addEventListener("click",() => sendResetLink($("email").value));
+
+$("changePasswordBtn").addEventListener("click",() => sendResetLink(currentUser?.email));
+
+$("togglePassword").addEventListener("click",() => {
+  const field = $("password");
+  field.type = field.type === "password" ? "text" : "password";
   $("togglePassword").textContent = field.type === "password" ? "Show" : "Hide";
 });
-$("authForm").addEventListener("submit", async event => {
-  event.preventDefault(); if (authBusy) return;
-  authBusy = true; $("submitBtn").disabled = true; clearMessage();
+
+/* Email/password registration and login */
+$("authForm").addEventListener("submit",async event => {
+  event.preventDefault();
+  if (authBusy) return;
+
+  authBusy = true;
+  $("submitBtn").disabled = true;
+  clearMessage();
+
   try {
-    const email = $("email").value.trim(); const password = $("password").value;
+    const email = $("email").value.trim();
+    const password = $("password").value;
+
     if (isRegister) {
       const name = $("fullName").value.trim();
-      const phone = normalizePhone($("phoneCountry").value, $("whatsappNumber").value.trim());
-      if (!name || !phone) throw new Error("Please enter your full name and WhatsApp number.");
-      const result = await createUserWithEmailAndPassword(auth, email, password);
-      const profile = await saveUserProfile(result.user, {name, whatsappNumber:phone});
-      showDashboard(result.user, profile); showMessage("Your account has been created successfully.");
+      const phone = normalizePhone($("phoneCountry").value,$("whatsappNumber").value.trim());
+
+      if (!name || !phone) {
+        throw new Error("Please enter your full name and WhatsApp number.");
+      }
+
+      const result = await createUserWithEmailAndPassword(auth,email,password);
+      const profile = await saveUserProfile(result.user,{
+        name,
+        whatsappNumber:phone
+      });
+
+      await syncPublicProfile(result.user,profile);
+      showDashboard(result.user,profile);
+      showMessage("Your account has been created successfully.");
     } else {
-      const result = await signInWithEmailAndPassword(auth, email, password);
+      const result = await signInWithEmailAndPassword(auth,email,password);
       const profile = await saveUserProfile(result.user);
-      showDashboard(result.user, profile); showMessage("Login successful.");
+
+      await syncPublicProfile(result.user,profile);
+      showDashboard(result.user,profile);
+      showMessage("Login successful.");
     }
   } catch (error) {
     console.error(error);
-    const messages = {"auth/email-already-in-use":"This email is already registered.","auth/invalid-email":"Please enter a valid email address.","auth/weak-password":"Password must be at least 6 characters.","auth/invalid-credential":"Email or password is incorrect.","auth/popup-closed-by-user":"Google sign-in was cancelled."};
-    showMessage(messages[error.code] || error.message || "Something went wrong. Please try again.", true);
-  } finally { authBusy = false; $("submitBtn").disabled = false; }
+
+    const messages = {
+      "auth/email-already-in-use":"This email is already registered.",
+      "auth/invalid-email":"Please enter a valid email address.",
+      "auth/weak-password":"Password must be at least 6 characters.",
+      "auth/invalid-credential":"Email or password is incorrect.",
+      "auth/popup-closed-by-user":"Google sign-in was cancelled."
+    };
+
+    showMessage(messages[error.code] || error.message || "Something went wrong. Please try again.",true);
+  } finally {
+    authBusy = false;
+    $("submitBtn").disabled = false;
+  }
 });
-$("googleBtn").addEventListener("click", async () => {
-  try { const result = await signInWithPopup(auth, googleProvider); const profile = await saveUserProfile(result.user); showDashboard(result.user, profile); showMessage("Google sign-in successful."); }
-  catch (error) { console.error(error); showMessage(error.message || "Google sign-in failed. Please try again.", true); }
+
+/* Google sign-in */
+$("googleBtn").addEventListener("click",async () => {
+  try {
+    const result = await signInWithPopup(auth,googleProvider);
+    const profile = await saveUserProfile(result.user);
+
+    await syncPublicProfile(result.user,profile);
+    showDashboard(result.user,profile);
+    showMessage("Google sign-in successful.");
+  } catch (error) {
+    console.error(error);
+    showMessage(error.message || "Google sign-in failed. Please try again.",true);
+  }
 });
-$("logoutBtn").addEventListener("click", async () => {
-  try { await signOut(auth); $("authForm").reset(); setRegisterMode(false); showLogin(); showMessage("You have logged out successfully."); location.hash = "account"; }
-  catch (error) { showMessage(error.message || "Logout failed. Please try again.", true); }
+
+/* Logout */
+$("logoutBtn").addEventListener("click",async () => {
+  try {
+    await signOut(auth);
+    $("authForm").reset();
+    setRegisterMode(false);
+    showLogin();
+    showMessage("You have logged out successfully.");
+    location.hash = "account";
+  } catch (error) {
+    showMessage(error.message || "Logout failed. Please try again.",true);
+  }
 });
-onAuthStateChanged(auth, user => handleUser(user));
+
+/* Restore signed-in session */
+onAuthStateChanged(auth,user => handleUser(user));
+
 </script>
 </body>
 </html>
